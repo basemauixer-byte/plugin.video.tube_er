@@ -138,7 +138,11 @@ class ResourceProxy:
                 path = urlsplit(remote).path
                 kind = ('translated captions' if '/api/p/sub/' in path else
                         'captions' if '/captions/' in path else
-                        'media' if 'videoplayback' in path else 'resource')
+                        'media' if 'videoplayback' in path else
+                        'video thumbnail' if re.fullmatch(
+                            r'.*/vi/[A-Za-z0-9_-]{11}/(?:maxres|maxresdefault|sddefault|hqdefault|mqdefault|default|[0-3])\.jpg',
+                            path, re.IGNORECASE) else
+                        'music artwork' if path.endswith('/api/p/yt/music/img') else 'resource')
                 self.logger.warning(f'TUBEHAUS {kind} FAILED (HTTP {status}, {type(error).__name__})')
             handler.close_connection = True
             if not headers_sent:

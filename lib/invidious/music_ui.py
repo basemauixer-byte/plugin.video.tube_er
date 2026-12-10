@@ -501,7 +501,11 @@ class MusicUI:
     def browse(self, kind='home', q='', id='', videoId='', shelf='', **kwargs):
         playlist_id = kwargs.get('list', '')
         selected = read_backend()
+        # Only fixed route names are written; search queries and account data
+        # must not leak into the Kodi log.
+        safe_kind = kind if isinstance(kind, str) and re.fullmatch(r'[a-z_]{1,30}', kind) else 'unknown'
         if selected.kind != 'tubehaus':
+            xbmc.log(f'[TUBE.ER music] {safe_kind}: TubeHaus backend is not active', xbmc.LOGWARNING)
             return False
         rows = []
         try:
@@ -645,14 +649,16 @@ class MusicUI:
                         if card.get('kind') in ('album', 'artist'):
                             rows.append(self.folder(card.get('title') or card['id'], card['kind'], id=card['id']))
             if read_backend() != selected:
+                xbmc.log(f'[TUBE.ER music] {safe_kind}: server profile changed', xbmc.LOGWARNING)
                 return False
             return self.plugin.addDirectory(
                 sorted(rows, key=lambda row: not row[2]) if kind != 'home' else rows,
                 music_kind=kind, q=q)
         except Exception as error:
             if read_backend() != selected:
+                xbmc.log(f'[TUBE.ER music] {safe_kind}: server profile changed', xbmc.LOGWARNING)
                 return False
-            xbmc.log('[TUBE.ER music] ' + type(error).__name__, xbmc.LOGWARNING)
+            xbmc.log(f'[TUBE.ER music] {safe_kind}: {type(error).__name__}', xbmc.LOGWARNING)
             show_notification(localizedString(49998), is_error=True)
             return False
 

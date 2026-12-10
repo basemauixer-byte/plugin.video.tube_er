@@ -2,7 +2,7 @@
 
 
 <addon id="plugin.video.tube_er"
-       version="11.01.08"
+       version="11.01.09"
        name="[B][COLOR orange]| TUBE.ER |[/COLOR][/B]"
        provider-name="[COLOR orange][  Mau!X ER  ][/COLOR]">
 
@@ -262,6 +262,9 @@
         -->
 
         <news>
+            [B][COLOR orange][  UPDATE 11.01.09  ][/COLOR][/B]
+            • INFO : PŘESNĚJŠÍ DIAGNOSTIKA HUDBY A ZDROJŮ
+
             [B][COLOR orange][  UPDATE 11.01.08  ][/COLOR][/B]
             • FIX : ODMÍTNUTÉ VIDEO NEPOZASTAVÍ SERVER PRO DALŠÍ VIDEO
 

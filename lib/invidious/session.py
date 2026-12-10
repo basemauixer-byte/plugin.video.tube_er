@@ -75,7 +75,7 @@ class IVSession(Session):
         if https_proxy:
             proxies["https"] = https_proxy
         self.__proxies__ = proxies or None
-        self.logger.info(f"{localizedString(41320)}: {bool(self.__proxies__)}")
+        self.logger.info(f"HTTP PROXY CONFIGURED: {bool(self.__proxies__)}")
 
         if self.backend.kind == 'tubehaus':
             self.native = TubeHausAPI(self.backend.url, self.backend.username, self.backend.password,
