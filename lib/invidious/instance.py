@@ -1308,15 +1308,15 @@ class IVInstance(object):
         if native is None or read_backend() != selected:
             return (None, None)
         try:
-            rows = native.feed()
-            if self.backend != selected or read_backend() != selected:
-                return (None, None)
             limit, page = max(1, int(limit)), max(1, int(page))
             end = limit * page
-            videos = IVVideos(rows[end-limit:end])
+            rows, total = native.feed_page(end - limit, limit)
             if self.backend != selected or read_backend() != selected:
                 return (None, None)
-            return (videos, {'page': page + 1} if end < len(rows) else None)
+            videos = IVVideos(rows)
+            if self.backend != selected or read_backend() != selected:
+                return (None, None)
+            return (videos, {'page': page + 1} if end < total else None)
         except TubeHausError as error:
             if self.backend == selected and read_backend() == selected:
                 self.logger.error(error, notify=True)

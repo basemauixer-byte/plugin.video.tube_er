@@ -456,7 +456,7 @@ class IVPlugin(Plugin):
     def _directory_content_type(self, *, widgets=False):
         # Multisearch filters dateless episodes, so return ordinary videos.
         if self.__action__ in ('af3_search', 'home_recommendations') or (
-                self.__action__ == 'music_recommendations' and widgets):
+                self.__action__ in ('music_recommendations', 'feed') and widgets):
             return 'videos'
         return self._safe_get_str("view.content_type", "videos")
 
@@ -1334,6 +1334,13 @@ class IVPlugin(Plugin):
     def feed(self, **kwargs):
         if "page" in kwargs: self.__updateListing__ = True
         page = kwargs["page"] = int(kwargs.get("page", 1))
+        if str(kwargs.pop('widgets', '')).lower() == 'true':
+            try:
+                limit = min(40, max(1, int(kwargs.get('limit', 12))))
+            except (TypeError, ValueError):
+                limit = 12
+            items = self.__client__.feed(limit=limit, page=max(1, page))
+            return items is not None and self.addDirectory(list(items), widgets=True)
         if (items := self.__client__.feed(**kwargs)) is None: return False
         if page == 1: self.addChannels()
         return self.addDirectory(items, **kwargs)
@@ -1557,8 +1564,9 @@ class IVPlugin(Plugin):
         backend = read_backend()
         if backend.kind != 'tubehaus':
             return self.addDirectory([])
+        widgets = str(widgets).lower() == 'true'
         try:
-            limit = min(40, max(1, int(limit))) if limit is not None else (12 if widgets == 'true' else 24)
+            limit = min(40, max(1, int(limit))) if limit is not None else (12 if widgets else 24)
         except (TypeError, ValueError):
             limit = 12
         current = lambda: read_backend() == backend
@@ -1571,7 +1579,7 @@ class IVPlugin(Plugin):
         artworks = self._video_artworks(videos, cancelled=lambda: not current()) if videos else []
         items = [self._create_listitem_for_video(video, artwork)
                  for video, artwork in zip(videos, artworks)]
-        return current() and self.addDirectory([(item.getPath(), item, False) for item in items], widgets=widgets == 'true')
+        return current() and self.addDirectory([(item.getPath(), item, False) for item in items], widgets=widgets)
 
     @action(directory=False)
     def tubehaus_radio(self, **kwargs):

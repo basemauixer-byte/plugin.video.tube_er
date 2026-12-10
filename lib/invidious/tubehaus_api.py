@@ -550,11 +550,12 @@ class TubeHausAPI:
     def subscribe(self, identifier, name='', on=True):
         return self.post('/api/p/yt/sub', {'id': identifier, 'name': name, 'on': bool(on)})
 
-    def feed(self):
+    def feed_page(self, offset, limit):
         data = self.get('/api/p/yt/feed')
         if not self._cacheable_read('/api/p/yt/feed', data):
             raise TubeHausError(200, 'Invalid ZMRD|HAUS feed')
-        return [self.video(v) for v in data['items']]
+        rows = data['items']
+        return [self.video(row) for row in rows[offset:offset + limit]], len(rows)
 
     def history(self, limit=40, offset=0, query=''):
         limit, offset = min(200, int(limit)), int(offset)

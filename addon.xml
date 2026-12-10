@@ -2,7 +2,7 @@
 
 
 <addon id="plugin.video.tube_er"
-       version="11.00.84"
+       version="11.00.85"
        name="[B][COLOR orange]| TUBE.ER |[/COLOR][/B]"
        provider-name="[COLOR orange][  Mau!X ER  ][/COLOR]">
 
@@ -262,6 +262,9 @@
         -->
 
         <news>
+            [B][COLOR orange][  UPDATE 11.00.85  ][/COLOR][/B]
+            • OPT : AF3 WIDGET ODBĚRŮ NAČÍTÁ JEN POTŘEBNÉ KARTY
+
             [B][COLOR orange][  UPDATE 11.00.84  ][/COLOR][/B]
             • OPT : HISTORIE TUBEHAUS NEODESÍLÁ OPAKOVANĚ STEJNOU POZICI
 
