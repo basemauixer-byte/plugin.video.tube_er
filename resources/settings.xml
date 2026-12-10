@@ -519,6 +519,11 @@
             </group>
             -->
             <group id="streaming_subtitles" label="56029">
+                <setting id="subtitles.enabled" type="boolean" label="56235" help="56236">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
                 <setting id="subtitles.source" type="string" label="45504" help="45505">
                     <level>0</level>
                     <default>server</default>
@@ -529,21 +534,25 @@
                         <option label="45509">off</option>
                     </options></constraints>
                     <control type="spinner" format="string" />
+                    <dependencies><dependency type="enable" setting="subtitles.enabled" operator="is">true</dependency></dependencies>
                 </setting>
                 <setting id="subtitles.english_fallback" type="boolean" label="45510" help="45511">
                     <level>0</level>
                     <default>true</default>
                     <control type="toggle" />
+                    <dependencies><dependency type="enable" setting="subtitles.enabled" operator="is">true</dependency></dependencies>
                 </setting>
                 <setting id="subtitles.auto_translate" type="boolean" label="56125" help="56126">
                     <level>0</level>
                     <default>false</default>
                     <control type="toggle" />
+                    <dependencies><dependency type="enable" setting="subtitles.enabled" operator="is">true</dependency></dependencies>
                 </setting>
                 <setting id="subtitles.target_lang" type="string" label="56127" help="56128">
                     <level>0</level>
                     <default>cs</default>
                     <control type="edit" format="string" />
+                    <dependencies><dependency type="enable" setting="subtitles.enabled" operator="is">true</dependency></dependencies>
                 </setting>
                 <setting id="subtitles.retention_hours" type="integer" label="56129" help="46001">
                     <level>0</level>
@@ -554,6 +563,7 @@
                         <maximum>168</maximum>
                     </constraints>
                     <control type="spinner" format="integer"/>
+                    <dependencies><dependency type="enable" setting="subtitles.enabled" operator="is">true</dependency></dependencies>
                 </setting>
             </group>
             <group id="watch_history" label="56030">

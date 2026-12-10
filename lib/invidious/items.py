@@ -25,6 +25,7 @@ from .artwork import select_video_artwork
 from .local_library import snapshot_command
 from invidious.presentation import get_art, set_video_art, apply_channel_metadata
 from .subtitle_listing import find_subtitle_files
+from .subtitle_policy import subtitles_enabled
 
 
 from invidious.search import (
@@ -317,7 +318,7 @@ class Video(Item):
 
         # Explicit source modes use only the worker for the selected source;
         # do not attach stale files or tracks from a different playback source.
-        if xbmcaddon.Addon("plugin.video.tube_er").getSetting("subtitles.source") in ("", "auto"):
+        if subtitles_enabled() and xbmcaddon.Addon("plugin.video.tube_er").getSetting("subtitles.source") in ("", "auto"):
             auto_translate, target_lang = get_subs_settings()
             subs_list = []
 

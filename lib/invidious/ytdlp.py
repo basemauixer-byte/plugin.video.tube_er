@@ -25,6 +25,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from invidious.js_runtime import pick_runtimes
 from invidious.streaming import normalize_server_video, caption_url, add_youtube_cookies
+from invidious.subtitle_policy import subtitles_enabled
 from invidious.resource_proxy import original_data, media_url
 
 import xbmc
@@ -114,6 +115,8 @@ def _get_setting(setting_id, setting_type, default=None):
 
 
 def _subtitle_source():
+    if not subtitles_enabled():
+        return 'off'
     source = _get_setting('subtitles.source', str, 'auto')
     return source if source in ('auto', 'server', 'youtube', 'off') else 'auto'
 
@@ -368,6 +371,8 @@ class YtDlp(object):
         return YtDlpVideo(playable)
 
     def _subtitle_request_current(self, videoId, result=None):
+        if not subtitles_enabled():
+            return False
         if self._active_video_id is not None and self._active_video_id != videoId:
             return False
         if result and '_subtitle_policy' in result:
@@ -958,45 +963,38 @@ class YtDlp(object):
         # --- Sdílený výběr klientů pro službu, lokální fallback i titulky.
         clients_list = self._get_player_clients()
 
-        val_trans = _get_setting("subtitles.auto_translate", bool, True)
-        auto_translate = val_trans if val_trans is not None else True
-        target_lang = _get_setting("subtitles.target_lang", str, "cs") or "cs"
-        val_ret = _get_setting("subtitles.retention_hours", int, 24)
-        retention_hours = val_ret if val_ret is not None else 24
-
-        sub_dir = xbmcvfs.translatePath('special://masterprofile/DATA--TUBE/SUBTITLES/')
-
-        try:
-            if not xbmcvfs.exists(sub_dir): xbmcvfs.mkdirs(sub_dir)
-            self._cleanup_old_subtitles(sub_dir, retention_hours)
-            vid_dir = os.path.join(sub_dir, videoId)
-            if xbmcvfs.exists(vid_dir):
-                for f in os.listdir(vid_dir):
-                    if f.endswith(".vtt"): os.remove(os.path.join(vid_dir, f))
-            for f in os.listdir(sub_dir):
-                if f.startswith(videoId) and f.endswith(".vtt"): os.remove(os.path.join(sub_dir, f))
-        except:
-            pass
+        subtitle_source = _subtitle_source()
+        if subtitle_source != 'off':
+            retention_hours = _get_setting("subtitles.retention_hours", int, 24)
+            sub_dir = xbmcvfs.translatePath('special://masterprofile/DATA--TUBE/SUBTITLES/')
+            try:
+                if not xbmcvfs.exists(sub_dir): xbmcvfs.mkdirs(sub_dir)
+                self._cleanup_old_subtitles(sub_dir, retention_hours)
+                vid_dir = os.path.join(sub_dir, videoId)
+                if xbmcvfs.exists(vid_dir):
+                    for f in os.listdir(vid_dir):
+                        if f.endswith(".vtt"): os.remove(os.path.join(vid_dir, f))
+                for f in os.listdir(sub_dir):
+                    if f.startswith(videoId) and f.endswith(".vtt"): os.remove(os.path.join(sub_dir, f))
+            except Exception:
+                pass
 
         custom_cookie_path = _get_setting("auth.youtube_cookies", str, "")
         default_cookie_path = xbmcvfs.translatePath('special://masterprofile/DATA--TUBE/COOKIES/cookies.txt')
         # Original path check did not translate special:// paths.
         cookie_path = self._cookie_file()
 
-        if auto_translate:
-            self.logger.info("INFO  ::  SUBTITLES AUTO-TRANSLATE  [ ON ]  WILL FETCH SUBTITLES ASYNCHRONOUSLY ...")
-        else:
-            self.logger.info("INFO  ::  SUBTITLES AUTO-TRANSLATE  [ OFF ]  SKIPPING BACKGROUND SUBTITLE DOWNLOAD ...")
-
         ydl_opts = {
             'format': format_selector,
             'quiet': True,
             'no_warnings': True,
             'extractor_args': {"youtube": {"player_client": clients_list}},
-            'writesubtitles': True,
-            'subtitleslangs': [target_lang, 'en'],
-            'writeautomaticsub': True
+            'writesubtitles': subtitle_source != 'off',
+            'writeautomaticsub': subtitle_source != 'off',
         }
+        if subtitle_source != 'off':
+            target_lang = _get_setting("subtitles.target_lang", str, "cs") or "cs"
+            ydl_opts['subtitleslangs'] = [target_lang, 'en']
 
         if os.path.exists(cookie_path):
             ydl_opts["cookiefile"] = cookie_path

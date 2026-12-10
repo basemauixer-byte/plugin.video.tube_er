@@ -3308,3 +3308,11 @@ msgstr "LOCAL LIBRARY"
 msgctxt "#56234"
 msgid "Current Kodi session. Opening diagnostics sends no requests. Playback shows the last route tried; its elapsed time excludes lock wait and time to first frame. Widget timings cover building the list in TUBE.ER."
 msgstr "Current Kodi session. Opening diagnostics sends no requests. Playback shows the last route tried; its elapsed time excludes lock wait and time to first frame. Widget timings cover building the list in TUBE.ER."
+
+msgctxt "#56235"
+msgid "ENABLE ADD-ON SUBTITLES"
+msgstr "ENABLE ADD-ON SUBTITLES"
+
+msgctxt "#56236"
+msgid "Allow the add-on to download, translate and attach subtitles. Off by default; this does not control subtitles provided by Kodi or the stream. A download already in progress may finish, but will not be activated."
+msgstr "Allow the add-on to download, translate and attach subtitles. Off by default; this does not control subtitles provided by Kodi or the stream. A download already in progress may finish, but will not be activated."

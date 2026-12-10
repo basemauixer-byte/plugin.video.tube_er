@@ -2,7 +2,7 @@
 
 
 <addon id="plugin.video.tube_er"
-       version="11.01.10"
+       version="11.01.11"
        name="[B][COLOR orange]| TUBE.ER |[/COLOR][/B]"
        provider-name="[COLOR orange][  Mau!X ER  ][/COLOR]">
 
@@ -262,6 +262,9 @@
         -->
 
         <news>
+            [B][COLOR orange][  UPDATE 11.01.11  ][/COLOR][/B]
+            • NEW : TITULKY DOPLŇKU LZE ZAPNOUT V NASTAVENÍ
+
             [B][COLOR orange][  UPDATE 11.01.10  ][/COLOR][/B]
             • FIX : OCHRANA SOUKROMÍ V DIAGNOSTICE HUDBY
 

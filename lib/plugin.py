@@ -1160,8 +1160,14 @@ class IVPlugin(Plugin):
                 item.setProperty('inputstream', '')
                 item.setProperty('inputstream.adaptive.manifest_type', '')
 
-            # The list item carries cached subtitles; the resolver attaches newly fetched ones.
-            return super(IVPlugin, self).playItem(item, mimeType=mimeType)
+            result = super(IVPlugin, self).playItem(item, mimeType=mimeType)
+            if result:
+                try:
+                    from invidious.subtitle_activation import activate_later
+                    activate_later(item)
+                except Exception as error:
+                    xbmc.log('[TUBE.ER subtitles] ' + type(error).__name__, xbmc.LOGWARNING)
+            return result
         return False
 
     @action()
@@ -1192,9 +1198,7 @@ class IVPlugin(Plugin):
                 return False
             args[0].getVideoInfoTag().setUniqueID(videoId, 'tubeer.video')
             args[0].getVideoInfoTag().setUniqueID(playback_backend.namespace, 'tubeer.profile')
-            if playback_backend.kind == 'tubehaus':
-                info = args[0].getVideoInfoTag()
-                info.setUniqueID(uuid4().hex, 'tubeer.playback')
+            args[0].getVideoInfoTag().setUniqueID(uuid4().hex, 'tubeer.playback')
             if music_radio and music and not is_fallback:
                 args[0].getVideoInfoTag().setUniqueID(music_radio, 'tubeer.radio')
             if tubehaus_request:
