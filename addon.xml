@@ -2,7 +2,7 @@
 
 
 <addon id="plugin.video.tube_er"
-       version="11.00.90"
+       version="11.00.91"
        name="[B][COLOR orange]| TUBE.ER |[/COLOR][/B]"
        provider-name="[COLOR orange][  Mau!X ER  ][/COLOR]">
 
@@ -262,6 +262,9 @@
         -->
 
         <news>
+            [B][COLOR orange][  UPDATE 11.00.91  ][/COLOR][/B]
+            • INFO : STRUČNÝ NÁVOD PRO WIDGETY ARCTIC FUSE 3
+
             [B][COLOR orange][  UPDATE 11.00.90  ][/COLOR][/B]
             • FIX : CACHE AF3 RESPEKTUJE ZVOLENOU CESTU API
 
