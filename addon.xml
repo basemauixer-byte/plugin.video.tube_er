@@ -2,7 +2,7 @@
 
 
 <addon id="plugin.video.tube_er"
-       version="11.00.89"
+       version="11.00.90"
        name="[B][COLOR orange]| TUBE.ER |[/COLOR][/B]"
        provider-name="[COLOR orange][  Mau!X ER  ][/COLOR]">
 
@@ -262,6 +262,9 @@
         -->
 
         <news>
+            [B][COLOR orange][  UPDATE 11.00.90  ][/COLOR][/B]
+            • FIX : CACHE AF3 RESPEKTUJE ZVOLENOU CESTU API
+
             [B][COLOR orange][  UPDATE 11.00.89  ][/COLOR][/B]
             • NEW : VIEWTYPES AF3 NABÍZEJÍ LANDSCAPE ROW A LANDSCAPE WALL
 

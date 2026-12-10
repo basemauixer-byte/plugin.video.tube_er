@@ -299,8 +299,8 @@ class IVPlugin(Plugin):
             cache_enabled = self._safe_get_bool('cache.enabled', True)
             cache_ttl = max(0, self._safe_get_int('cache.ttl.general', 24)) * 3600
             selected = read_backend()
-            cache_key = selected.namespace + ':AF3_v3_' + json.dumps([
-                query, page, limit, self._safe_get_str('regional.locale', ''),
+            cache_key = selected.namespace + ':AF3_v4_' + json.dumps([
+                selected.api_path, query, page, limit, self._safe_get_str('regional.locale', ''),
                 self._safe_get_str('regional.region', '')])
         except Exception as error:
             record_event('search', 'cache', 'error', time.perf_counter() - started, type(error).__name__)
