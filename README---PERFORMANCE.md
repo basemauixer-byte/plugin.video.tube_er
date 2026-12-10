@@ -4,7 +4,24 @@
 
 ## Instalace aktualizace
 
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:db28a2ef9b18526d09b8bfd56975ca2ca6edce6d2713be659ba87ef9fe02910f -->
+
 ZIP změněných souborů rozbal přes stávající složku `plugin.video.tube_er` v addons a restartuj Kodi. Jde o aktualizační balíček pro existující instalaci, obsahuje také nové moduly. Uložená knihovna a nastavení zůstávají v profilu Kodi.
+
+### Rychlé zdroje pro widgety Arctic Fuse 3
+
+| Widget | Cesta |
+| --- | --- |
+| Poslední videa z odběrů | `plugin://plugin.video.tube_er/?action=feed&widgets=true&limit=12` |
+| Doporučení | `plugin://plugin.video.tube_er/?action=home_recommendations&widgets=true&limit=12` |
+| Pokračovat ve sledování | `plugin://plugin.video.tube_er/?action=resume_widget&limit=12` |
+| Místní uložený playlist | `plugin://plugin.video.tube_er/?action=local_playlist&playlistId=ID&widgets=true&limit=12` |
+
+Pokračovat ve sledování použije nedávnou historii a jednu dávku pozic TubeHaus. Nabízí jen videa s rozpoznanou délkou a pozicí pod 90 % a přeskočí živé přenosy. Widget odběrů vykreslí pouze videa ze zadané stránky; přenášená odpověď feedu využívá stávající cache.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- coderabbit-ai-generated:v1 -->
 

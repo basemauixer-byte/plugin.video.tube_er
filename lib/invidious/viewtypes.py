@@ -48,7 +48,7 @@ def directory_view_mode(get_setting, action, *, query='', playlist_id='', music_
 
     if section:
         view_id = get_setting(f'view.section.{section}', '0')
-        if view_id in ('581', '585'):
+        if view_id in ('501', '511', '581', '585'):
             return view_id, True
     if section == 'search':
         view_id = get_setting('view.search_view_id', '0').strip()

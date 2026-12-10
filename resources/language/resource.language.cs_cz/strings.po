@@ -2322,3 +2322,11 @@ msgstr "[B][COLOR limegreen][ RYCHLÉ AKCE ][/COLOR][/B]"
 msgctxt "#50031"
 msgid "CONTINUE WATCHING"
 msgstr "POKRAČOVAT VE SLEDOVÁNÍ"
+
+msgctxt "#50032"
+msgid "LANDSCAPE ROW"
+msgstr "ŠIROKOÚHLÁ ŘADA"
+
+msgctxt "#50033"
+msgid "LANDSCAPE WALL"
+msgstr "ŠIROKOÚHLÁ STĚNA"

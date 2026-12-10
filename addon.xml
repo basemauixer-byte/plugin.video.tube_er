@@ -2,7 +2,7 @@
 
 
 <addon id="plugin.video.tube_er"
-       version="11.00.88"
+       version="11.00.89"
        name="[B][COLOR orange]| TUBE.ER |[/COLOR][/B]"
        provider-name="[COLOR orange][  Mau!X ER  ][/COLOR]">
 
@@ -262,6 +262,9 @@
         -->
 
         <news>
+            [B][COLOR orange][  UPDATE 11.00.89  ][/COLOR][/B]
+            • NEW : VIEWTYPES AF3 NABÍZEJÍ LANDSCAPE ROW A LANDSCAPE WALL
+
             [B][COLOR orange][  UPDATE 11.00.88  ][/COLOR][/B]
             • OPT : HISTORIE POUŽIJE METADATA Z PŘEHRÁVÁNÍ NA TUBEHAUS
 

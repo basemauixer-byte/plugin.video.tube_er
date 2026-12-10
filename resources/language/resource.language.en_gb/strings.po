@@ -2370,3 +2370,11 @@ msgstr "[B][COLOR limegreen][ QUICK ACTIONS ][/COLOR][/B]"
 msgctxt "#50031"
 msgid "CONTINUE WATCHING"
 msgstr ""
+
+msgctxt "#50032"
+msgid "LANDSCAPE ROW"
+msgstr ""
+
+msgctxt "#50033"
+msgid "LANDSCAPE WALL"
+msgstr ""
