@@ -3,6 +3,7 @@ import json
 import os
 import re
 from datetime import datetime, timezone
+from .data_paths import DOWNLOAD_PATH
 from urllib.parse import urlencode
 from uuid import uuid4
 
@@ -263,7 +264,7 @@ class ServerUI:
 
     def _download_to_device(self, kind, job, title, extension):
         configured = get_setting('tubehaus.download.path')
-        folder = configured or 'special://profile/addon_data/plugin.video.tube_er/downloads'
+        folder = configured or DOWNLOAD_PATH
         folder = xbmcvfs.translatePath(folder)
         os.makedirs(folder, exist_ok=True)
         stem = re.sub(r'[\\/:*?"<>|\x00-\x1f]+', ' ', str(title)).strip(' .')[:100] or 'ZMRD-HAUS'

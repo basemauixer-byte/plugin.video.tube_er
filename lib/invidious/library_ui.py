@@ -17,22 +17,24 @@ from .local_library import migrate_legacy_library
 from .artwork import image_quality, select_video_artwork, resolve_video_artworks
 from . import render_context
 from .tubehaus_api import TubeHausAPI
+from .data_paths import data_path, migrate_once
 
 
 class LibraryUI:
     def __init__(self, plugin, library=None):
         self.plugin = plugin
-        from pathlib import Path
         backend = read_backend()
         self._profile = backend.namespace
-        legacy = Path(xbmcvfs.translatePath('special://masterprofile/DATA--TUBE/PLAYLISTS/library.sqlite'))
-        scoped = legacy.parent / backend.namespace / 'library.sqlite'
-        marker = legacy.with_suffix('.legacy-profile')
-        if library is None and backend.kind == 'invidious' and legacy.exists() and not scoped.exists():
-            if claim_legacy_profile(marker, backend.namespace):
-                migrate_legacy_library(legacy, scoped)
-        self.library = library if library is not None else Library(xbmcvfs.translatePath(
-            'special://masterprofile/DATA--TUBE/PLAYLISTS/' + backend.namespace + '/library.sqlite'))
+        if library is None:
+            legacy = data_path('PLAYLISTS', 'library.sqlite')
+            scoped = legacy.parent / backend.namespace / 'library.sqlite'
+            target = data_path('PLAYLISTS', backend.namespace.upper(), 'LIBRARY.SQLITE')
+            migrate_once(scoped, target, migrate_legacy_library)
+            if backend.kind == 'invidious' and legacy.exists() and not target.exists():
+                if claim_legacy_profile(legacy.with_suffix('.legacy-profile'), backend.namespace):
+                    migrate_once(legacy, target, migrate_legacy_library)
+            library = Library(target)
+        self.library = library
 
     def _url(self, action, **kwargs):
         return self.plugin.url + '?' + urlencode({'action': action, **kwargs})

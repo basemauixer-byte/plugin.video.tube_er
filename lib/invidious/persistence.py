@@ -18,6 +18,7 @@ import pathlib
 
 import xbmcaddon
 from .backend import claim_legacy_profile, read_backend
+from .data_paths import migrate_once, profile_state_path
 
 
 from collections import (
@@ -46,12 +47,18 @@ class BackendPersistent(Persistent):
     def __init__(self, *args, **kwargs):
         legacy = self.__path__
         backend = read_backend()
-        self.__path__ = legacy.with_name(legacy.stem + '.' + backend.namespace + legacy.suffix)
-        legacy.parent.mkdir(parents=True, exist_ok=True)
-        marker = legacy.with_suffix('.legacy-profile')
+        scoped = legacy.with_name(legacy.stem + '.' + backend.namespace + legacy.suffix)
+        self.__path__ = profile_state_path(getAddonProfile(), scoped.name)
+        self.__path__.parent.mkdir(parents=True, exist_ok=True)
+
+        def copy_json(source, target):
+            dumpObject(loadObject(source), target)
+
+        migrate_once(scoped, self.__path__, copy_json)
         if backend.kind == 'invidious' and legacy.exists() and not self.__path__.exists():
+            marker = legacy.with_suffix('.legacy-profile')
             if claim_legacy_profile(marker, backend.namespace):
-                dumpObject(loadObject(legacy), self.__path__)
+                migrate_once(legacy, self.__path__, copy_json)
         super().__init__(*args, **kwargs)
 
 
