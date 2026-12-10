@@ -546,20 +546,30 @@ class IVInstance(object):
         def attempt(route):
             started = perf_counter()
             stages = {'wait': _lock_wait}
+            phase = 'preparation'
             try:
                 if route == 'server':
+                    phase = 'metadata'
                     try:
                         data = self._load_playback_video(videoId, timeout, cooldown=mode == 'auto')
                     finally:
                         stages['metadata'] = perf_counter() - started
+                    phase = 'preparation'
                     preparing = perf_counter()
                     try:
                         result = self.__ytdlp__.server_video(data, videoId, **kwargs)
                     finally:
                         stages['prepare'] = perf_counter() - preparing
-                    if result and selected_backend.kind == 'tubehaus' and read_backend() == selected_backend:
-                        result['history_metadata'] = TubeHausAPI.metadata(data)
-                        self._remember_recommendations(selected_backend, videoId, data)
+                    if result and result.get('url') and selected_backend.kind == 'tubehaus' and read_backend() == selected_backend:
+                        # A prepared stream must not depend on optional history or recommendations.
+                        try:
+                            result['history_metadata'] = TubeHausAPI.metadata(data)
+                        except Exception as error:
+                            self.logger.warning(f'PLAYBACK HISTORY METADATA SKIPPED ({type(error).__name__})')
+                        try:
+                            self._remember_recommendations(selected_backend, videoId, data)
+                        except Exception as error:
+                            self.logger.warning(f'PLAYBACK RECOMMENDATIONS SKIPPED ({type(error).__name__})')
                 else:
                     try:
                         result = self.__ytdlp__.video(videoId, use_service=route == 'service', **kwargs)
@@ -568,6 +578,7 @@ class IVInstance(object):
             except Exception as error:
                 record_event('playback', route, 'error', perf_counter() - started,
                              type(error).__name__, stages=stages)
+                self.logger.warning(f'PLAYBACK {route.upper()} FAILED ({type(error).__name__}, {phase})')
                 raise
             elapsed = perf_counter() - started
             record_event('playback', route, 'ready' if result and result.get('url') else 'unavailable',
@@ -576,8 +587,7 @@ class IVInstance(object):
             return result
 
         return resolve_playback(mode, {route: lambda route=route: attempt(route)
-                                      for route in ('server', 'local', 'service')},
-                                on_failure=lambda route, error: self.logger.warning(f"PLAYBACK {route.upper()} FAILED ({error})"))
+                                      for route in ('server', 'local', 'service')})
 
     def channel(self, **kwargs):
         if (channelId := kwargs.pop("channelId", None)): return self.__channel__(channelId)
@@ -1152,13 +1162,17 @@ class IVInstance(object):
 
     def _remember_recommendations(self, backend, video_id, data):
         key = backend.namespace + ':recommendation_seeds'
-        saved = db.get_cache(key) or {}
-        batches = saved.get('batches', {})
+        saved = db.get_cache(key)
+        saved = saved if isinstance(saved, dict) else {}
+        batches = saved.get('batches')
+        batches = batches if isinstance(batches, dict) else {}
+        previous = saved.get('seen')
+        previous = previous if isinstance(previous, list) else []
         related = recommendations.candidates(data.get('recommendedVideos'), limit=15)
         if related:
             batches.pop(video_id, None)
             batches = dict([(video_id, related), *batches.items()][:8])
-        seen = [video_id, *[vid for vid in saved.get('seen', []) if vid != video_id]][:100]
+        seen = [video_id, *[vid for vid in previous if isinstance(vid, str) and vid != video_id]][:100]
         if related or seen != saved.get('seen'):
             db.set_cache(key, {'batches': batches, 'seen': seen}, recommendations.SNAPSHOT_TTL)
 
