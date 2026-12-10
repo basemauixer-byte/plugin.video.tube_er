@@ -1146,6 +1146,37 @@ class IVInstance(object):
         return None
 
     @public
+    def resumeVideos(self, limit=12):
+        selected, native = self.backend, self.native
+        if native is None or read_backend() != selected:
+            return []
+        try:
+            limit = max(1, min(40, int(limit)))
+            rows = native.history(max(24, limit * 2))['videos']
+            eligible = {row['videoId']: row for row in rows if not row.get('liveNow')}
+            if not eligible or read_backend() != selected:
+                return []
+            positions = native.positions(eligible)
+            if not isinstance(positions, dict) or read_backend() != selected:
+                return []
+            result = []
+            for video_id, row in eligible.items():
+                pos = positions.get(video_id)
+                if (not isinstance(pos, (list, tuple)) or len(pos) != 2
+                        or any(type(value) is not int for value in pos)):
+                    continue
+                start, total = pos
+                if 0 < start < total and start * 10 < total * 9:
+                    result.append(dict(row, resume_start=start, resume_total=total))
+                    if len(result) == limit:
+                        break
+            return result
+        except TubeHausError as error:
+            if read_backend() == selected:
+                self.logger.warning(error)
+            return []
+
+    @public
     def homeRecommendations(self, limit=20):
         selected = self.backend
         if selected.kind != 'tubehaus' or read_backend() != selected:

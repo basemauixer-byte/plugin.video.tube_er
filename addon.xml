@@ -2,7 +2,7 @@
 
 
 <addon id="plugin.video.tube_er"
-       version="11.00.86"
+       version="11.00.87"
        name="[B][COLOR orange]| TUBE.ER |[/COLOR][/B]"
        provider-name="[COLOR orange][  Mau!X ER  ][/COLOR]">
 
@@ -262,6 +262,9 @@
         -->
 
         <news>
+            [B][COLOR orange][  UPDATE 11.00.87  ][/COLOR][/B]
+            • NEW : AF3 WIDGET POKRAČOVAT VE SLEDOVÁNÍ
+
             [B][COLOR orange][  UPDATE 11.00.86  ][/COLOR][/B]
             • FIX : VIEWTYPES AF3 SE POUŽIJÍ PO DOKONČENÍ CÍLOVÉHO ADRESÁŘE
 

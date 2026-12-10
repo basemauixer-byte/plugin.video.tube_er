@@ -457,7 +457,7 @@ class IVPlugin(Plugin):
 
     def _directory_content_type(self, *, widgets=False):
         # Multisearch filters dateless episodes, so return ordinary videos.
-        if self.__action__ in ('af3_search', 'home_recommendations') or (
+        if self.__action__ in ('af3_search', 'home_recommendations', 'resume_widget') or (
                 self.__action__ in ('music_recommendations', 'feed') and widgets):
             return 'videos'
         return self._safe_get_str("view.content_type", "videos")
@@ -1237,6 +1237,9 @@ class IVPlugin(Plugin):
         # TUBEHAUS :: Strip request identity before the existing resolver.
         tubehaus_request = kwargs.pop("tubehaus_request", None)
         playback_backend = read_backend()
+        resume_profile = kwargs.pop('resume_profile', None)
+        resume_start = kwargs.pop('resume_start', None)
+        resume_total = kwargs.pop('resume_total', None)
         if not self._matches_shared_origin(playback_backend, kwargs.pop('tubehaus_origin', None)):
             if self.__handle__ >= 0:
                 xbmcplugin.setResolvedUrl(self.__handle__, False, xbmcgui.ListItem())
@@ -1258,7 +1261,15 @@ class IVPlugin(Plugin):
             args[0].getVideoInfoTag().setUniqueID(videoId, 'tubeer.video')
             args[0].getVideoInfoTag().setUniqueID(playback_backend.namespace, 'tubeer.profile')
             if playback_backend.kind == 'tubehaus':
-                args[0].getVideoInfoTag().setUniqueID(uuid4().hex, 'tubeer.playback')
+                info = args[0].getVideoInfoTag()
+                info.setUniqueID(uuid4().hex, 'tubeer.playback')
+                if resume_profile == playback_backend.namespace and not tubehaus_request:
+                    try:
+                        start, total = int(resume_start), int(resume_total)
+                        if 0 < start < total:
+                            info.setResumePoint(start, total)
+                    except (TypeError, ValueError, OverflowError):
+                        pass
             if music_radio and music and not is_fallback:
                 args[0].getVideoInfoTag().setUniqueID(music_radio, 'tubeer.radio')
             if tubehaus_request:
@@ -1587,6 +1598,31 @@ class IVPlugin(Plugin):
     def refresh_music_recommendations(self, target='widget', videoId='', source='topic', **kwargs):
         from invidious.music_ui import MusicUI
         return MusicUI(self).refresh_widget(target, videoId, source)
+
+    @action(category=50031, content='videos', cacheToDisc=False)
+    def resume_widget(self, limit=12, **kwargs):
+        backend = read_backend()
+        if backend.kind != 'tubehaus':
+            return self.addDirectory([], widgets=True)
+        try:
+            limit = max(1, min(40, int(limit)))
+        except (TypeError, ValueError):
+            limit = 12
+        videos = self.__client__.resumeVideos(limit, expected_profile=backend.request_token) or []
+        current = lambda: read_backend() == backend
+        if not current():
+            return False
+        artworks = self._video_artworks(videos, cancelled=lambda: not current()) if videos else []
+        items = []
+        for video, artwork in zip(videos, artworks):
+            item = self._create_listitem_for_video(video, artwork)
+            params = {'resume_profile': backend.namespace, 'resume_start': video['resume_start'],
+                      'resume_total': video['resume_total']}
+            path = item.getPath() + '&' + urlencode(params)
+            item.setPath(path)
+            item.getVideoInfoTag().setResumePoint(video['resume_start'], video['resume_total'])
+            items.append((path, item, False))
+        return current() and self.addDirectory(items, widgets=True)
 
     @action(category=49995, content='videos', cacheToDisc=False)
     def home_recommendations(self, widgets='', limit=None, **kwargs):

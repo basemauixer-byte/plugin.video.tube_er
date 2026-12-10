@@ -2318,3 +2318,7 @@ msgstr "KVALITA VIDEA"
 msgctxt "#55303"
 msgid "[B][COLOR limegreen][ QUICK ACTIONS ][/COLOR][/B]"
 msgstr "[B][COLOR limegreen][ RYCHLÉ AKCE ][/COLOR][/B]"
+
+msgctxt "#50031"
+msgid "CONTINUE WATCHING"
+msgstr "POKRAČOVAT VE SLEDOVÁNÍ"

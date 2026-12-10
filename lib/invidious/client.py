@@ -283,6 +283,9 @@ class IVClient(object):
     def resourceUrls(self, urls, **kwargs):
         return self.__client__.instance.resourceUrls(urls, **kwargs)
 
+    def resumeVideos(self, limit, **kwargs):
+        return self.__client__.instance.resumeVideos(limit, **kwargs)
+
     def homeRecommendations(self, limit, **kwargs):
         return self.__client__.instance.homeRecommendations(limit, **kwargs)
 

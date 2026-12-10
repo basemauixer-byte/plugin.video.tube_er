@@ -2366,3 +2366,7 @@ msgstr "VIDEO QUALITY"
 msgctxt "#55303"
 msgid "[B][COLOR limegreen][ QUICK ACTIONS ][/COLOR][/B]"
 msgstr "[B][COLOR limegreen][ QUICK ACTIONS ][/COLOR][/B]"
+
+msgctxt "#50031"
+msgid "CONTINUE WATCHING"
+msgstr ""
