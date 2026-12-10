@@ -809,20 +809,22 @@
                     <control type="spinner" format="integer" />
                 </setting>
             </group>
+            <group id="menu_appearance" label="56213">
+                <setting id="home.menu_art" type="boolean" label="56168" help="45911">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle" />
+                </setting>
+            </group>
             <group id="home" label="56044">
                 <setting id="home.server_management" type="boolean" label="56165" help="56166">
                     <level>0</level>
                     <default>false</default>
                     <control type="toggle" />
                 </setting>
-                <setting id="home.server_switch" type="boolean" label="56167" help="49981">
+                <setting id="home.server_switch" type="boolean" label="56167" help="56216">
                     <level>0</level>
                     <default>false</default>
-                    <control type="toggle" />
-                </setting>
-                <setting id="home.menu_art" type="boolean" label="56168" help="45911">
-                    <level>0</level>
-                    <default>true</default>
                     <control type="toggle" />
                 </setting>
                 <setting id="home.local_library" type="boolean" label="56169" help="56170">
@@ -914,7 +916,7 @@
                         <dependency type="visible" on="property" name="infobool" operator="!is">System.AddonIsEnabled(service.yt-dlp)</dependency>
                     </dependencies>
                 </setting>
-                <setting id="context.fromyoutube" type="boolean" label="43209" help="56187">
+                <setting id="context.fromyoutube" type="boolean" label="56214" help="56187">
                     <level>0</level>
                     <default>false</default>
                     <control type="toggle" />
@@ -922,7 +924,7 @@
                         <dependency type="enable" on="property" name="infobool" operator="is">System.AddonIsEnabled(service.yt-dlp)</dependency>
                     </dependencies>
                 </setting>
-                <setting id="context.withyoutube" type="boolean" label="43221" help="56188">
+                <setting id="context.withyoutube" type="boolean" label="56215" help="56188">
                     <level>0</level>
                     <default>false</default>
                     <control type="toggle" />
