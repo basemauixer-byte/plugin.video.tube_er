@@ -2,17 +2,31 @@
 
 Kodi sees opaque local resource URLs; authentication stays in the native session.
 """
+from collections import OrderedDict
+from functools import lru_cache
 from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 import re
 import secrets
 import threading
+from time import monotonic
 from urllib.parse import urljoin, urlsplit
 
 from xbmcgui import Window
 
 
 _ART_GENERATION = 'TubeEr.ResourceProxy.Generation'
+_VIDEO_THUMBNAIL = re.compile(
+    r'/vi/[A-Za-z0-9_-]{11}/(?:maxres|maxresdefault|sddefault|hqdefault|mqdefault|default|[0-3])\.jpg'
+)
+_MISSING_THUMBNAIL_TTL = 300
+_MISSING_THUMBNAIL_LIMIT = 512
+
+
+@lru_cache(maxsize=1)
+def _thumbnail_placeholder():
+    return (Path(__file__).resolve().parents[2] / 'resources/icons/FANART--DEVELOPMENT.webp').read_bytes()
 
 
 class ResourceProxy:
@@ -20,6 +34,7 @@ class ResourceProxy:
         self.api, self.enabled = api, enabled
         self.logger = logger
         self.resources = {}
+        self.missing_thumbnails = OrderedDict()
         self.lock = threading.Lock()
         self.token = secrets.token_hex(24)
         proxy = self
@@ -49,7 +64,7 @@ class ResourceProxy:
         if p.username or p.password:
             return value
         if (p.scheme, p.hostname, p.port) != (origin.scheme, origin.hostname, origin.port):
-            thumbnail = re.fullmatch(r'/vi/[A-Za-z0-9_-]{11}/(?:maxres|maxresdefault|sddefault|hqdefault|mqdefault|default|[0-3])\.jpg', p.path)
+            thumbnail = _VIDEO_THUMBNAIL.fullmatch(p.path)
             if p.scheme not in ('http', 'https') or not thumbnail:
                 return value
             target = urljoin(self.api.base + '/', p.path.lstrip('/'))
@@ -76,10 +91,17 @@ class ResourceProxy:
         if not handler.path.startswith(prefix) or not self.enabled():
             handler.send_error(410)
             return
+        key = handler.path[len(prefix):]
         with self.lock:
-            remote = self.resources.get(handler.path[len(prefix):])
+            remote = self.resources.get(key)
+            missing_until = self.missing_thumbnails.get(key)
+            if missing_until is not None and missing_until <= monotonic():
+                del self.missing_thumbnails[key]
+                missing_until = None
         if not remote:
             handler.send_error(404)
+            return
+        if missing_until is not None and self._serve_thumbnail_placeholder(handler, head):
             return
         headers = {'Accept-Encoding': 'identity'}
         if handler.headers.get('Range'):
@@ -134,14 +156,20 @@ class ResourceProxy:
                 status = getattr(getattr(error, 'response', None), 'status_code', None)
             if not isinstance(status, int) or not 400 <= status <= 599:
                 status = 502
+            path = urlsplit(remote).path
+            thumbnail = _VIDEO_THUMBNAIL.fullmatch(path.removeprefix(urlsplit(self.api.base).path))
+            if not headers_sent and status == 404 and thumbnail and self._serve_thumbnail_placeholder(handler, head):
+                with self.lock:
+                    self.missing_thumbnails[key] = monotonic() + _MISSING_THUMBNAIL_TTL
+                    self.missing_thumbnails.move_to_end(key)
+                    if len(self.missing_thumbnails) > _MISSING_THUMBNAIL_LIMIT:
+                        self.missing_thumbnails.popitem(last=False)
+                return
             if self.logger:
-                path = urlsplit(remote).path
                 kind = ('translated captions' if '/api/p/sub/' in path else
                         'captions' if '/captions/' in path else
                         'media' if 'videoplayback' in path else
-                        'video thumbnail' if re.fullmatch(
-                            r'.*/vi/[A-Za-z0-9_-]{11}/(?:maxres|maxresdefault|sddefault|hqdefault|mqdefault|default|[0-3])\.jpg',
-                            path, re.IGNORECASE) else
+                        'video thumbnail' if thumbnail else
                         'music artwork' if path.endswith('/api/p/yt/music/img') else 'resource')
                 self.logger.warning(f'TUBEHAUS {kind} FAILED (HTTP {status}, {type(error).__name__})')
             handler.close_connection = True
@@ -150,6 +178,25 @@ class ResourceProxy:
                     handler.send_error(status)
                 except OSError:
                     pass
+
+    @staticmethod
+    def _serve_thumbnail_placeholder(handler, head):
+        try:
+            body = _thumbnail_placeholder()
+        except OSError:
+            return False
+        try:
+            handler.send_response(200)
+            handler.send_header('Content-Type', 'image/webp')
+            handler.send_header('Content-Length', str(len(body)))
+            # A temporary placeholder should not replace the real image in HTTP caches.
+            handler.send_header('Cache-Control', 'no-store')
+            handler.end_headers()
+            if not head:
+                handler.wfile.write(body)
+        except OSError:
+            handler.close_connection = True
+        return True
 
     def close(self):
         self.enabled = lambda: False
