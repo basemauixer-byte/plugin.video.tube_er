@@ -487,9 +487,16 @@ class TubeHausAPI:
             and (not str(v.get('title') or '').strip() or v['title'] == v['videoId'])))
         if not missing:
             return videos
-        # Only the requested page, at most two simultaneous reads; never hydrate a whole queue.
-        with ThreadPoolExecutor(max_workers=min(2, len(missing))) as pool:
-            metadata = dict(zip(missing, pool.map(self._playlist_video_metadata, missing)))
+        # Reuse every cached title but bound uncached lookups on a cold page.
+        now = monotonic()
+        with self._playlist_title_lock:
+            metadata = {vid: saved[1] for vid in missing
+                        if self._playlist_title_enabled
+                        and (saved := self._playlist_title_cache.get(vid)) and saved[0] > now}
+        pending = [vid for vid in missing if vid not in metadata][:4]
+        if pending:
+            with ThreadPoolExecutor(max_workers=min(2, len(pending))) as pool:
+                metadata.update(zip(pending, pool.map(self._playlist_video_metadata, pending)))
         for video in videos:
             data = metadata.get(video['videoId'], {})
             if data and (not str(video.get('title') or '').strip() or video['title'] == video['videoId']):
