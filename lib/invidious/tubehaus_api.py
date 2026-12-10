@@ -316,6 +316,9 @@ class TubeHausAPI:
             if not current():
                 raise TubeHausError(0, 'Selected server account changed')
             cache = self._read_cache if eligible and self._read_ttl else None
+            if cache is not None and refresh:
+                # Prevent an earlier in-flight read from replacing the refreshed value.
+                self._read_generation += 1
             generation, ttl = self._read_generation, self._read_ttl
             if cache is not None:
                 key = 'tubehaus_read_' + sha256(json.dumps(
@@ -408,8 +411,8 @@ class TubeHausAPI:
                 except OSError:
                     pass
 
-    def library(self):
-        data = self.get('/api/p/yt/lib')
+    def library(self, *, refresh=False):
+        data = self.get('/api/p/yt/lib', refresh=refresh)
         if not isinstance(data, dict) or not isinstance(data.get('playlists'), dict):
             # TUBEHAUS :: Unified visible error branding.
             # raise TubeHausError(200, 'Invalid TUBEHAUS library')
@@ -446,8 +449,8 @@ class TubeHausAPI:
             out['live'] = True
         return out
 
-    def playlists(self):
-        library = self.library()
+    def playlists(self, *, refresh=False):
+        library = self.library(refresh=refresh)
         if not self._valid_library_map(library['playlists'], 'playlists'):
             raise TubeHausError(200, 'Invalid ZMRD|HAUS playlists')
         return [{'type': 'playlist', 'playlistId': pid, 'title': pl.get('title') or pid,
@@ -510,7 +513,7 @@ class TubeHausAPI:
     def playlist(self, identifier, index=0, limit=100, resolve_titles=False, *, refresh=False):
         titles = {'likes': 'Likes', 'wl': 'Watch later', 'dislikes': 'Dislikes'}
         if identifier in titles:
-            items = self.library().get(identifier, [])
+            items = self.library(refresh=refresh).get(identifier, [])
             title = titles[identifier]
         else:
             data = self.get('/api/p/yt/pl', params={'id': identifier}, refresh=refresh)
@@ -547,8 +550,8 @@ class TubeHausAPI:
     def set_list(self, identifier, video, on=True):
         return self.post('/api/p/yt/list', {'list': identifier, 'video': self.metadata(video), 'on': bool(on)})
 
-    def subscriptions(self):
-        rows = self.library().get('subs', {})
+    def subscriptions(self, *, refresh=False):
+        rows = self.library(refresh=refresh).get('subs', {})
         if not self._valid_library_map(rows, 'subs'):
             raise TubeHausError(200, 'Invalid ZMRD|HAUS subscriptions')
         return [{'authorId': cid, 'author': sub.get('name') or cid,

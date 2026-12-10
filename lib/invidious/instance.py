@@ -315,30 +315,28 @@ class IVInstance(object):
 
     def __buildUrl__(self, key, *arg): return buildUrl(self.__url__, self.__paths__.get(key, key).format(*arg))
 
-    def _native_read(self, key, *arg, **kwargs):
+    def _native_read(self, key, *arg, refresh=False, **kwargs):
         if key == 'auth/playlists':
-            return self.native.playlists()
+            return self.native.playlists(refresh=refresh)
         if key == 'auth/subscriptions':
-            return self.native.subscriptions()
+            return self.native.subscriptions(refresh=refresh)
         if key == 'playlist':
-            # TUBEHAUS :: Title hydration is opt-in for browsing, never raw/cast queue loading.
-            # return self.native.playlist(arg[0], index=kwargs.get('index', 0), limit=kwargs.get('limit', 100))
+            # Resolve titles for browsing only; retain cached titles on manual refresh.
             return self.native.playlist(arg[0], index=kwargs.get('index', 0), limit=kwargs.get('limit', 100),
-                                        resolve_titles=kwargs.get('resolve_titles', False))
+                                        resolve_titles=kwargs.get('resolve_titles', False), refresh=refresh)
 
     def __get__(self, key, *arg, regional=True, **kwargs):
         self._ensure_backend()
         if self.native is not None and (key in ('auth/playlists', 'auth/subscriptions') or
                 (key == 'playlist' and (arg[0].startswith('HP') or arg[0] in ('likes', 'wl', 'dislikes')))):
-            selected, native = self.backend, self.native
+            selected = self.backend
             if read_backend() != selected:
                 return None
             try:
-                if str(kwargs.pop('refresh', 'false')).lower() == 'true':
-                    native.clear_read_cache(clear_titles=True)
+                refresh = str(kwargs.pop('refresh', 'false')).lower() == 'true'
                 if self.backend != selected or read_backend() != selected:
                     return None
-                result = self._native_read(key, *arg, **kwargs)
+                result = self._native_read(key, *arg, refresh=refresh, **kwargs)
                 return result if self.backend == selected and read_backend() == selected else None
             except TubeHausError as error:
                 if self.backend == selected and read_backend() == selected:
