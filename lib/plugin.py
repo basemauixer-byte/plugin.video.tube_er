@@ -1239,8 +1239,8 @@ class IVPlugin(Plugin):
         tubehaus_request = kwargs.pop("tubehaus_request", None)
         playback_backend = read_backend()
         resume_profile = kwargs.pop('resume_profile', None)
-        resume_start = kwargs.pop('resume_start', None)
-        resume_total = kwargs.pop('resume_total', None)
+        kwargs.pop('resume_start', None)  # Old saved widget links.
+        kwargs.pop('resume_total', None)
         if not self._matches_shared_origin(playback_backend, kwargs.pop('tubehaus_origin', None)):
             if self.__handle__ >= 0:
                 xbmcplugin.setResolvedUrl(self.__handle__, False, xbmcgui.ListItem())
@@ -1265,12 +1265,11 @@ class IVPlugin(Plugin):
                 info = args[0].getVideoInfoTag()
                 info.setUniqueID(uuid4().hex, 'tubeer.playback')
                 if resume_profile == playback_backend.namespace and not tubehaus_request:
-                    try:
-                        start, total = int(resume_start), int(resume_total)
-                        if 0 < start < total:
-                            info.setResumePoint(start, total)
-                    except (TypeError, ValueError, OverflowError):
-                        pass
+                    pos = self.__client__.resumePosition(videoId, expected_profile=playback_backend.request_token)
+                    if read_backend() != playback_backend:
+                        return False
+                    if pos:
+                        info.setResumePoint(*pos)
             if music_radio and music and not is_fallback:
                 args[0].getVideoInfoTag().setUniqueID(music_radio, 'tubeer.radio')
             if tubehaus_request:
@@ -1607,7 +1606,7 @@ class IVPlugin(Plugin):
         if backend.kind != 'tubehaus':
             return self.addDirectory([], widgets=True)
         try:
-            limit = max(1, min(40, int(limit)))
+            limit = max(1, min(36, int(limit)))
         except (TypeError, ValueError):
             limit = 12
         videos = self.__client__.resumeVideos(limit, expected_profile=backend.request_token) or []
@@ -1618,8 +1617,7 @@ class IVPlugin(Plugin):
         items = []
         for video, artwork in zip(videos, artworks):
             item = self._create_listitem_for_video(video, artwork)
-            params = {'resume_profile': backend.namespace, 'resume_start': video['resume_start'],
-                      'resume_total': video['resume_total']}
+            params = {'resume_profile': backend.namespace}
             path = item.getPath() + '&' + urlencode(params)
             item.setPath(path)
             item.getVideoInfoTag().setResumePoint(video['resume_start'], video['resume_total'])

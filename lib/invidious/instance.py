@@ -1146,14 +1146,37 @@ class IVInstance(object):
             pass
         return None
 
+    @staticmethod
+    def _resume_position(pos):
+        if (isinstance(pos, (list, tuple)) and len(pos) == 2
+                and all(type(value) is int for value in pos)):
+            start, total = pos
+            if 0 < start < total and start * 10 < total * 9:
+                return start, total
+        return None
+
+    @public
+    def resumePosition(self, video_id):
+        selected, native = self.backend, self.native
+        if native is None or not recommendations.VIDEO_ID.fullmatch(video_id or '') or read_backend() != selected:
+            return None
+        try:
+            data = native.positions([video_id])
+            if isinstance(data, dict) and read_backend() == selected:
+                return self._resume_position(data.get(video_id))
+        except TubeHausError as error:
+            if read_backend() == selected:
+                self.logger.warning(error)
+        return None
+
     @public
     def resumeVideos(self, limit=12):
         selected, native = self.backend, self.native
         if native is None or read_backend() != selected:
             return []
         try:
-            limit = max(1, min(40, int(limit)))
-            rows = native.history(max(24, limit * 2))['videos']
+            limit = max(1, min(36, int(limit)))
+            rows = native.history(36)['videos']
             eligible = {row['videoId']: row for row in rows if not row.get('liveNow')}
             if not eligible or read_backend() != selected:
                 return []
@@ -1162,12 +1185,8 @@ class IVInstance(object):
                 return []
             result = []
             for video_id, row in eligible.items():
-                pos = positions.get(video_id)
-                if (not isinstance(pos, (list, tuple)) or len(pos) != 2
-                        or any(type(value) is not int for value in pos)):
-                    continue
-                start, total = pos
-                if 0 < start < total and start * 10 < total * 9:
+                if pos := self._resume_position(positions.get(video_id)):
+                    start, total = pos
                     result.append(dict(row, resume_start=start, resume_total=total))
                     if len(result) == limit:
                         break
