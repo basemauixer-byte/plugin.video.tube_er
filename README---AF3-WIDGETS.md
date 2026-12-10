@@ -51,4 +51,12 @@ Pro **uložený playlist** přidej podporovaný veřejný playlist do **KNIHOVNY
 
 Začni několika widgety a 12 položkami: méně karet a obrázků znamená méně práce při načítání. U uloženého playlistu lze v nastavení Knihovny snížit kvalitu nebo vypnout náhledy. Kodi si obrázky ukládá, při prvním načtení je ale může stahovat.
 
-Odběry vyžadují přihlášený účet se sledovanými kanály. Pokračování ve sledování potřebuje uloženou historii a platné pozice; synchronizaci historie lze zapnout v nastavení TUBE.ER.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:184797c56a371241c9a28fec6629d116826193b8b25e030050707d78cea6aec4 -->
+
+Odběry vyžadují přihlášený účet se sledovanými kanály. Pokračování ve sledování kontroluje nejvýše **36 posledních záznamů**. Po výběru karty stáhne aktuální pozici videa, aby fungovalo pokračování po sledování na jiném zařízení. Pokud platná pozice není dostupná, video začne od začátku. V kontextové nabídce lze **Odebrat z rozkoukaných** bez smazání historie. Synchronizaci historie lze zapnout v nastavení TUBE.ER.
+
+Kontextové nabídky videí zahrnují **Přehrát později** a **Odeslat stream**. Pokud je video součástí playlistu, má nabídka samostatnou akci **Odeslat playlist na zařízení**. Hudební widget nabízí **Text skladby**.
+
+<!-- /coderabbit-ai-generated:v1 -->

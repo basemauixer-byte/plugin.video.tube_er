@@ -8,7 +8,13 @@
 
 <!-- coderabbit-ai-generated-section:v1:db28a2ef9b18526d09b8bfd56975ca2ca6edce6d2713be659ba87ef9fe02910f -->
 
-ZIP změněných souborů rozbal přes stávající složku `plugin.video.tube_er` v addons a restartuj Kodi. Jde o aktualizační balíček pro existující instalaci, obsahuje také nové moduly. Uložená knihovna a nastavení zůstávají v profilu Kodi.
+ZIP změněných souborů rozbal přes stávající složku `plugin.video.tube_er` v addons a restartuj Kodi. <!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:7826886d3e7019299953794a460eccdf1cb5b0a6b6ecd2c1305e7d1d41dd8100 -->
+
+Jde o aktualizační balíček pro existující instalaci, obsahuje také nové moduly. Nastavení zůstává v profilu Kodi. Pomocné soubory a místní knihovna se při prvním použití bezpečně zkopírují pod `userdata/DATA--TUBE`; původní soubory zůstávají k dispozici pro návrat ke starší verzi.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ### Rychlé zdroje pro widgety Arctic Fuse 3
 
@@ -990,7 +996,13 @@ Vyhledávání předává aktuální životnost i paměťové cache. Zkrácení 
 
 Hlavní **Povolit cache** řídí také opětovné použití názvů a dalších drobných metadat dohledaných pro položky soukromých playlistů, které server původně vrátil jen jako ID. Při vypnutí se tato pomocná paměť nepoužije ani neplní; po opětovném zapnutí začne čerstvá. Změnu nastavení zpracuje služba běžným způsobem.
 
-Ruční **Vymazat cache** a výslovná obnova nativního playlistu odstraní také dohledané názvy. Probíhající starší dohledání pak nepřepíše stav po vymazání, překonfigurování nebo zavření klienta. Běžná úprava Likes či playlistu dál zachová platné dohledané názvy, aby nevyvolávala další požadavky na detaily videí.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:19701d16571f9f47a0865e661ca37799cd1e579ca8609628bcb9b506de1df5f5 -->
+
+Při otevření stránky se použijí všechny platné uložené názvy. Nová dohledání jsou omezena na čtyři na stránku; nedohledané položky zůstávají viditelné pod ID. Ruční **Vymazat cache** a výslovná obnova nativního playlistu odstraní také dohledané názvy.
+
+<!-- /coderabbit-ai-generated:v1 --> Probíhající starší dohledání pak nepřepíše stav po vymazání, překonfigurování nebo zavření klienta. Běžná úprava Likes či playlistu dál zachová platné dohledané názvy, aby nevyvolávala další požadavky na detaily videí.
 
 Dosavadní pomocná cache má nejvýše 512 záznamů, úspěšný název platí 30 minut a neúspěšné dohledání 60 sekund. Toto pomocné TTL je oddělené od TTL serverových seznamů. Dohledává se pouze právě zobrazená stránka, stejná ID se sloučí a běží nejvýše dva požadavky současně. Načtení úplné fronty či castu samo názvy jednotlivých videí nedohledává.
 
