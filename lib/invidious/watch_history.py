@@ -20,6 +20,7 @@ class PlaybackHistory:
         self.last_report = None
         self._last_sample = None
         self._next_report = 0
+        self._pending_final = None
 
     def extend_radio(self):
         if not self.player.isPlayingVideo():
@@ -105,27 +106,48 @@ class PlaybackHistory:
         backend, playback, video_id, seconds, duration, meta, resolved_meta = sample
         report = (backend.request_token, playback, video_id, seconds, duration)
         if report == self.last_report or read_backend() != backend or not self._sync_enabled():
-            return
-        if self.instance.recordWatch(video_id, seconds, duration, meta=meta,
-                                     resolved_meta=resolved_meta, expected_profile=backend.request_token):
+            return True
+        try:
+            saved = self.instance.recordWatch(video_id, seconds, duration, meta=meta,
+                                              resolved_meta=resolved_meta, expected_profile=backend.request_token)
+        except Exception as error:
+            xbmc.log('[TUBE.ER history] ' + type(error).__name__, xbmc.LOGWARNING)
+            return False
+        if saved:
             self.last_report = report
+            return True
+        return False
 
     def tick(self):
         playing = self.player.isPlayingVideo()
         previous = self._last_sample
-        if not playing and previous is None:
+        if not playing and previous is None and self._pending_final is None:
             return
         backend = read_backend()
         if backend.kind != 'tubehaus' or not self._sync_enabled():
-            self._last_sample = self.last_report = None
+            self._last_sample = self.last_report = self._pending_final = None
             self._next_report = 0
             return
         sample = self._sample(backend) if playing else None
         now = monotonic()
+
+        if self._pending_final is not None:
+            retry_at, pending = self._pending_final
+            if pending[0] != backend or (sample is not None and sample[2] == pending[2]):
+                # A fresh playback of the same video supersedes the old position.
+                self._pending_final = None
+            elif now >= retry_at:
+                self._pending_final = None
+                # Skip the retry if the current playback identity cannot be verified.
+                if not playing or sample is not None:
+                    self._report(pending)
+
         self._last_sample = sample
         if previous and (sample is None or previous[:3] != sample[:3]):
-            # Use only the last verified sample, never the following video's position.
-            self._report(previous)
+            # Use only the last verified sample. A replay of the same ID owns its new position.
+            if sample is None or (previous[0], previous[2]) != (sample[0], sample[2]):
+                if not self._report(previous):
+                    self._pending_final = monotonic() + 6, previous
             self.last_report = None
             self._next_report = now + 15 if sample else 0
         if sample and not self._next_report:
