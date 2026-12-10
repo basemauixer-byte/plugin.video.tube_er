@@ -138,11 +138,16 @@ class ServerUI:
                 result = self._call('setVideoList', videoId, 'wl' if op == 'watch_later' else 'dislikes', True)
                 return result if self._current() else False
             if op == 'move':
+                if not videoId or kwargs.get('profile') != self._backend.namespace:
+                    self.dialog.ok(localizedString(49938), localizedString(50034))
+                    return False
                 value = self.dialog.input(localizedString(49938), defaultt=str(int(index) + 1), type=xbmcgui.INPUT_NUMERIC)
                 if not value or not self._current():
                     return False
-                result = self._call('movePlaylistVideo', playlistId, int(index), int(value) - 1)
-                return result if self._current() else False
+                result = self._call('movePlaylistVideo', playlistId, int(index), int(value) - 1, videoId)
+                if result is False and self._current():
+                    self.dialog.ok(localizedString(49938), localizedString(50034))
+                return bool(result) and self._current()
             if op == 'cast':
                 return self.cast(videoId, playlistId)
             if op == 'remote':

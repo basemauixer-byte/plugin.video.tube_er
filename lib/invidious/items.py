@@ -292,7 +292,7 @@ class Video(Item):
             if qs_dict.get('action') == ['watch_history']:
                 context_menus.append((localizedString(49970), 'RunPlugin(' + buildUrl('plugin://' + getAddonId() + '/', action='server_manage', op='remove_history', videoId=self.videoId) + ')'))
             if current_playlist_id and current_playlist_id.startswith('HP') and self.get('index') is not None:
-                context_menus.append((localizedString(49938), 'RunPlugin(' + buildUrl('plugin://' + getAddonId() + '/', action='server_manage', op='move', playlistId=current_playlist_id, index=self.get('index')) + ')'))
+                context_menus.append((localizedString(49938), 'RunPlugin(' + buildUrl('plugin://' + getAddonId() + '/', action='server_manage', op='move', playlistId=current_playlist_id, index=self.get('index'), videoId=self.videoId, profile=render_context.value('menu_backend', read_backend).namespace) + ')'))
         li = ListItem(self.title, path, infoLabels=self.labels(self.title, self.plot, mediatype=media_type), streamInfos={"video": {"duration": self.duration}}, contextMenus=context_menus)
 
 

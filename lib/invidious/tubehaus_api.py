@@ -500,13 +500,13 @@ class TubeHausAPI:
         return videos
 
     # def playlist(self, identifier, index=0, limit=100):
-    def playlist(self, identifier, index=0, limit=100, resolve_titles=False):
+    def playlist(self, identifier, index=0, limit=100, resolve_titles=False, *, refresh=False):
         titles = {'likes': 'Likes', 'wl': 'Watch later', 'dislikes': 'Dislikes'}
         if identifier in titles:
             items = self.library().get(identifier, [])
             title = titles[identifier]
         else:
-            data = self.get('/api/p/yt/pl', params={'id': identifier})
+            data = self.get('/api/p/yt/pl', params={'id': identifier}, refresh=refresh)
             if not isinstance(data, dict) or data.get('error'):
                 raise TubeHausError(200, 'Invalid ZMRD|HAUS playlist')
             items, title = data.get('items'), data.get('title') or identifier

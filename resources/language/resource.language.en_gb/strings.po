@@ -2378,3 +2378,7 @@ msgstr ""
 msgctxt "#50033"
 msgid "LANDSCAPE WALL"
 msgstr ""
+
+msgctxt "#50034"
+msgid "The move could not be completed. Refresh the playlist and check the position."
+msgstr ""

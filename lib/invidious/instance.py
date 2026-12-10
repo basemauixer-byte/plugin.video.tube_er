@@ -1284,13 +1284,19 @@ class IVInstance(object):
             return False
 
     @public
-    def movePlaylistVideo(self, playlistId, source, target):
+    def movePlaylistVideo(self, playlistId, source, target, video_id=None):
         selected, native = self.backend, self.native
         if read_backend() != selected:
             return False
-        if native is None or not playlistId.startswith('HP'):
+        if (native is None or not playlistId.startswith('HP') or not isinstance(video_id, str)
+                or not recommendations.VIDEO_ID.fullmatch(video_id) or min(source, target) < 0):
             return False
         try:
+            page = native.playlist(playlistId, index=source, limit=1, refresh=True)
+            if (target >= page['videoCount'] or not page['videos']
+                    or page['videos'][0]['videoId'] != video_id
+                    or self.backend != selected or read_backend() != selected):
+                return False
             ok = native.move_playlist_video(playlistId, source, target).get('ok')
             if self.backend != selected or read_backend() != selected:
                 return False
