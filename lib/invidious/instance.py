@@ -18,7 +18,7 @@ from requests import RequestException
 import xbmcgui
 import xbmcaddon
 from .backend import read_backend, liked_playlist_id
-from .tubehaus_api import TubeHausError
+from .tubehaus_api import TubeHausAPI, TubeHausError
 from .resource_proxy import configure as configure_resources, stop as stop_resources, media_data, media_url
 from threading import RLock
 
@@ -535,6 +535,7 @@ class IVInstance(object):
                     data = self._load_playback_video(videoId, timeout, cooldown=mode == 'auto')
                     result = self.__ytdlp__.server_video(data, videoId, **kwargs)
                     if result and selected_backend.kind == 'tubehaus' and read_backend() == selected_backend:
+                        result['history_metadata'] = TubeHausAPI.metadata(data)
                         self._remember_recommendations(selected_backend, videoId, data)
                 else:
                     result = self.__ytdlp__.video(videoId, use_service=route == 'service', **kwargs)
@@ -1302,7 +1303,7 @@ class IVInstance(object):
             return False
 
     @public
-    def recordWatch(self, videoId, seconds=0, length=0, meta=None, profile=None):
+    def recordWatch(self, videoId, seconds=0, length=0, meta=None, profile=None, *, resolved_meta=None):
         selected, native = self.backend, self.native
         if read_backend() != selected:
             return False
@@ -1311,17 +1312,20 @@ class IVInstance(object):
         try:
             if native is not None:
                 metadata_cache = self.__cache__.setdefault('history_metadata', {}) if self.__cache_enabled__ else {}
-                if videoId not in metadata_cache:
-                    metadata = self.__get__('video', videoId) or {'id': videoId}
+                if isinstance(resolved_meta, dict) and resolved_meta.get('id') == videoId:
+                    complete = dict(resolved_meta)
                 else:
-                    metadata = metadata_cache[videoId]
-                if self.backend != selected or read_backend() != selected:
-                    return False
-                complete = dict(_remember(metadata_cache, videoId, metadata))
+                    if videoId not in metadata_cache:
+                        metadata = self.__get__('video', videoId) or {'id': videoId}
+                    else:
+                        metadata = metadata_cache[videoId]
+                    if self.backend != selected or read_backend() != selected:
+                        return False
+                    complete = dict(_remember(metadata_cache, videoId, metadata))
                 if meta:
                     complete.update({key: value for key, value in meta.items() if value not in (None, '')})
                 if length:
-                    complete['lengthSeconds'] = int(length)
+                    complete['len'] = int(length)
                 if self.backend != selected or read_backend() != selected:
                     return False
                 result = bool(native.position(videoId, seconds, length, complete).get('ok'))

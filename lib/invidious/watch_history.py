@@ -1,4 +1,5 @@
 """Bounded periodic position reports for this addon's TubeHaus videos only."""
+import json
 import re
 import threading
 from urllib.parse import parse_qs, urlencode, urlsplit
@@ -97,8 +98,14 @@ class PlaybackHistory:
         report = (backend.request_token, playback, video_id, seconds, duration)
         if playback and report == self.last_report:
             return
+        raw = current.getUniqueID('tubeer.history')
+        try:
+            resolved_meta = json.loads(raw) if raw and len(raw) <= 6000 else None
+        except ValueError:
+            resolved_meta = None
         if read_backend() == backend and self.instance.recordWatch(
-                video_id, seconds, duration, meta=meta, expected_profile=backend.request_token):
+                video_id, seconds, duration, meta=meta, resolved_meta=resolved_meta,
+                expected_profile=backend.request_token):
             self.last_report = report
 
     def start(self):

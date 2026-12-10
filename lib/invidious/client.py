@@ -13,6 +13,8 @@
 ##############################################################################
 
 
+import json
+
 from invidious.persistence import (
     IVNavigationHistory
 )
@@ -98,6 +100,12 @@ class IVClient(object):
     def video(self, sb=False, **kwargs):
         if (video := self.__client__.instance.video(**kwargs)):
             item = Video(video).makeItem(video["url"])
+            if item and (metadata := video.get('history_metadata')):
+                # Only bounded, public history fields cross the Kodi player boundary.
+                fields = {key: value[:300] if isinstance(value, str) else value
+                          for key, value in metadata.items()
+                          if isinstance(value, (str, int, bool))}
+                item.getVideoInfoTag().setUniqueID(json.dumps(fields, separators=(',', ':')), 'tubeer.history')
             if (item and sb and addonIsEnabled("service.sponsorblock")):
                 item.setProperty("SB:videoID", video["videoId"])
             return (
