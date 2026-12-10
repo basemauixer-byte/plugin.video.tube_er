@@ -486,8 +486,11 @@ class MusicUI:
             if poster_style == 'thumbnail' and art.get('thumb'):
                 item.setArt({'square': art['thumb']})
                 item.setProperty('override_square', art['thumb'])
-            item.addContextMenuItems(_sf_cm_items([(localizedString(49999), 'RunPlugin('
-                + self.url('tubehaus_radio', videoId=video_id) + ')')]))
+            item.addContextMenuItems(_sf_cm_items([
+                (localizedString(49999), 'RunPlugin(' + self.url('tubehaus_radio', videoId=video_id) + ')'),
+                (localizedString(48250), 'RunPlugin(' + self.url('server_manage', op='lyrics',
+                    videoId=video_id, title=raw.get('title') or video_id, artist=raw.get('author') or '',
+                    length=raw.get('lengthSeconds') or 0) + ')')]))
             rows.append((item.getPath(), item, False))
             if len(rows) >= limit:
                 break

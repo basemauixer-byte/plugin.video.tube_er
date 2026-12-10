@@ -212,7 +212,8 @@ class Video(Item):
         return self.get("channel") or self.channelId or localizedString(60207)
 
     @classmethod
-    def video_menus(cls, video_id, channel_id='', channel='', *, title=''):
+    def video_menus(cls, video_id, channel_id='', channel='', *, title='', playlist_id='',
+                    history=False, resume=False, dislike=False):
         menus = cls.menus(videoId=video_id, channelId=channel_id, channel=channel or channel_id)
         if not channel_id and video_id:
             actions = [(60201, 'open')]
@@ -222,8 +223,26 @@ class Video(Item):
                 command = f"RunScript({getAddonId()},videoChannelAction,{operation},{quote_plus(video_id)})"
                 menus.append((localizedString(label), command))
         if cls.tubehaus_account():
-            menus.append(download_audio_menu('plugin://' + getAddonId() + '/', videoId=video_id,
-                                             title=title))
+            url = 'plugin://' + getAddonId() + '/'
+            menus.append(download_audio_menu(url, videoId=video_id, title=title))
+            actions = [(49940, 'cast')]
+            if playlist_id:
+                actions.append((50035, 'cast_playlist'))
+            if playlist_id != 'wl':
+                actions.append((49936, 'watch_later'))
+            if dislike and playlist_id != 'dislikes':
+                actions.append((49937, 'dislike'))
+            if history:
+                actions.append((49970, 'remove_history'))
+            if resume:
+                actions.append((50036, 'remove_resume'))
+            profile = render_context.value('menu_backend', read_backend).namespace
+            for label, op in actions:
+                params = {'action': 'server_manage', 'op': 'cast' if op == 'cast_playlist' else op,
+                          'videoId': video_id, 'profile': profile}
+                if op == 'cast_playlist':
+                    params['playlistId'] = playlist_id
+                menus.append((localizedString(label), 'RunPlugin(' + buildUrl(url, **params) + ')'))
         return menus
     @property
     def live(self): return self.get("live", False)
@@ -266,12 +285,14 @@ class Video(Item):
         view_mode = val_view if val_view else "videos"
         media_type = "episode" if view_mode == "episodes" else "movie" if view_mode == "movies" else "video"
 
-        context_menus = self.video_menus(self.videoId, self.channelId, self.channel, title=self.title)
         qs_dict = render_context.value('query', lambda: parse_qs((sys.argv[2] if len(sys.argv) > 2 else "").lstrip('?')))
         current_playlist_id = qs_dict["playlistId"][0] if "playlistId" in qs_dict else None
         if not current_playlist_id and qs_dict.get('action') == ['liked_playlist']:
             current_playlist_id = ('likes' if render_context.value('tubehaus', is_tubehaus)
                                    else render_context.value('liked_playlist_id', liked_playlist_id))
+        context_menus = self.video_menus(self.videoId, self.channelId, self.channel, title=self.title,
+                                         playlist_id=current_playlist_id, dislike=True,
+                                         history=qs_dict.get('action') == ['watch_history'])
         target_index = next((value for key in ('playlistVideoId', 'indexId', 'index')
                              if (value := self.get(key)) not in (None, '')), None)
 
@@ -284,13 +305,6 @@ class Video(Item):
                 context_menus.append((localizedString(60206), f"RunScript({getAddonId()},removeVideoFromPlaylist,{quote_plus(str(current_playlist_id))},{quote_plus(str(target_index))})"))
 
         if self.tubehaus_account():
-            for label, op in ((49936, 'watch_later'), (49937, 'dislike'), (49940, 'cast')):
-                params = {'action': 'server_manage', 'op': op, 'videoId': self.videoId}
-                if op == 'cast' and current_playlist_id:
-                    params['playlistId'] = current_playlist_id
-                context_menus.append((localizedString(label), 'RunPlugin(' + buildUrl('plugin://' + getAddonId() + '/', **params) + ')'))
-            if qs_dict.get('action') == ['watch_history']:
-                context_menus.append((localizedString(49970), 'RunPlugin(' + buildUrl('plugin://' + getAddonId() + '/', action='server_manage', op='remove_history', videoId=self.videoId) + ')'))
             if current_playlist_id and current_playlist_id.startswith('HP') and self.get('index') is not None:
                 context_menus.append((localizedString(49938), 'RunPlugin(' + buildUrl('plugin://' + getAddonId() + '/', action='server_manage', op='move', playlistId=current_playlist_id, index=self.get('index'), videoId=self.videoId, profile=render_context.value('menu_backend', read_backend).namespace) + ')'))
         li = ListItem(self.title, path, infoLabels=self.labels(self.title, self.plot, mediatype=media_type), streamInfos={"video": {"duration": self.duration}}, contextMenus=context_menus)

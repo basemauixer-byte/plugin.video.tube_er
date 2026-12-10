@@ -82,6 +82,9 @@ class ServerUI:
     def manage(self, op='menu', videoId='', playlistId='', index=0, **kwargs):
         if not self._current():
             return False
+        if kwargs.get('profile') and kwargs['profile'] != self._backend.namespace:
+            self.dialog.ok(localizedString(49946), localizedString(50037))
+            return False
         try:
             if op == 'menu':
                 # TUBEHAUS :: Preserve actions while matching the requested management order.
@@ -118,8 +121,10 @@ class ServerUI:
                 text = '\n'.join(lines).strip() or localizedString(48251)
                 self.dialog.textviewer(kwargs['title'], text, usemono=False)
                 return True
-            if op == 'remove_history':
-                result = self._call('removeHistory', videoId)
+            if op in ('remove_history', 'remove_resume'):
+                if op == 'remove_resume' and not self.dialog.yesno(localizedString(50036), localizedString(50038)):
+                    return False
+                result = self._call('removeHistory' if op == 'remove_history' else 'removeResume', videoId)
                 if not self._current():
                     return False
                 if result:

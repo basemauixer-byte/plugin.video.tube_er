@@ -2334,3 +2334,19 @@ msgstr "ŠIROKOÚHLÁ STĚNA"
 msgctxt "#50034"
 msgid "The move could not be completed. Refresh the playlist and check the position."
 msgstr "Přesun se nepodařilo provést. Obnov playlist a zkontroluj pozici."
+
+msgctxt "#50035"
+msgid "SEND PLAYLIST TO DEVICE"
+msgstr "ODESLAT PLAYLIST NA ZAŘÍZENÍ"
+
+msgctxt "#50036"
+msgid "REMOVE FROM CONTINUE WATCHING"
+msgstr "ODEBRAT Z ROZKOUKANÝCH"
+
+msgctxt "#50037"
+msgid "The account changed. Reopen the list and try again."
+msgstr "Účet se změnil. Znovu otevři seznam a opakuj akci."
+
+msgctxt "#50038"
+msgid "Remove the saved position and keep the watch history?"
+msgstr "Odebrat uloženou pozici a ponechat historii sledování?"

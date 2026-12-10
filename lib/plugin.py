@@ -766,7 +766,7 @@ class IVPlugin(Plugin):
         li.setPath(f"{self.url}?{urlencode(parameters)}")
         li.setProperty('IsPlayable', 'true')
         li.addContextMenuItems(_sf_cm_items(
-            Video.video_menus(v_id, item.get('channelId') or item.get('authorId'), channel, title=title)))
+            Video.video_menus(v_id, item.get('channelId') or item.get('authorId'), channel, title=title, resume=self.__action__ == 'resume_widget')))
         info = li.getVideoInfoTag()
         info.setTitle(title)
         info.setMediaType("video")

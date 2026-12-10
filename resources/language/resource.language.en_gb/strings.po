@@ -2382,3 +2382,19 @@ msgstr ""
 msgctxt "#50034"
 msgid "The move could not be completed. Refresh the playlist and check the position."
 msgstr ""
+
+msgctxt "#50035"
+msgid "SEND PLAYLIST TO DEVICE"
+msgstr ""
+
+msgctxt "#50036"
+msgid "REMOVE FROM CONTINUE WATCHING"
+msgstr ""
+
+msgctxt "#50037"
+msgid "The account changed. Reopen the list and try again."
+msgstr ""
+
+msgctxt "#50038"
+msgid "Remove the saved position and keep the watch history?"
+msgstr ""

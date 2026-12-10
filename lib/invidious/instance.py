@@ -1383,6 +1383,19 @@ class IVInstance(object):
             return False
 
     @public
+    def removeResume(self, videoId):
+        selected, native = self.backend, self.native
+        if native is None or read_backend() != selected or not recommendations.VIDEO_ID.fullmatch(videoId):
+            return False
+        try:
+            result = native.post('/api/p/yt/pos/del', {'ids': [videoId]})
+            return read_backend() == selected and bool(result.get('ok'))
+        except TubeHausError as error:
+            if read_backend() == selected:
+                self.logger.error(error, notify=True)
+            return False
+
+    @public
     def removeHistory(self, videoId):
         selected, native = self.backend, self.native
         if read_backend() != selected:
