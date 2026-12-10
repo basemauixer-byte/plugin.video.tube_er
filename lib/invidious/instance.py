@@ -20,7 +20,7 @@ import xbmcaddon
 from .backend import read_backend, liked_playlist_id
 from .tubehaus_api import TubeHausAPI, TubeHausError
 from .resource_proxy import configure as configure_resources, stop as stop_resources, media_data, media_url
-from threading import RLock
+from threading import RLock, Thread
 
 
 from invidious.database import (
@@ -151,6 +151,9 @@ class IVInstance(object):
     def __init__(self, logger):
         self.logger = logger.getLogger(component="instance")
         self._backend_lock = RLock()
+        self._recommendation_generation = 0
+        self._recommendation_pending = False
+        self._recommendation_stopped = False
         self.backend = None
         self.__session__ = IVSession(self.logger, headers=self.__headers__)
         self.__ytdlp__ = YtDlp(self.logger)
@@ -173,6 +176,7 @@ class IVInstance(object):
             self._setup_backend()
 
     def _setup_backend(self):
+        self._recommendation_generation += 1
         selected = read_backend()
         previous_backend = self.backend
         self.backend = selected
@@ -203,6 +207,8 @@ class IVInstance(object):
         self._server_retry_at = 0
 
     def __stop__(self):
+        with self._backend_lock:
+            self._recommendation_stopped = True
         stop_resources()
         self.__cache__.clear()
         self.__ytdlp__.__stop__()
@@ -245,6 +251,9 @@ class IVInstance(object):
 
     @public
     def clearCache(self):
+        self._recommendation_generation += 1
+        if self.backend.kind == 'tubehaus':
+            db.clear_cache(self.backend.namespace + ':recommendation_trends:')
         self.__cache__.clear()
         xbmcgui.Window(10000).clearProperty('TubeEr_GlobalSearchCache')
         if self.native is not None:
@@ -1146,6 +1155,40 @@ class IVInstance(object):
             pass
         return None
 
+    def _refresh_recommendations(self, selected, key, saved):
+        if self._recommendation_pending or self._recommendation_stopped or self.native is None:
+            return
+        self._recommendation_pending = True
+        generation = self._recommendation_generation
+        request = self.native.request
+        url = self.__buildUrl__('trending')
+        params = {'hl': self.__locale__, 'region': self.__region__}
+
+        def fetch():
+            with request('GET', url, params=params, timeout=3) as response:
+                return response.json() if response.ok else None
+
+        def worker():
+            try:
+                started = time()
+                try:
+                    rows = recommendations.candidates(fetch())
+                except (RequestException, ValueError):
+                    rows = []
+                with self._backend_lock:
+                    if (not self._recommendation_stopped and self._recommendation_generation == generation
+                            and self.backend == selected and read_backend() == selected):
+                        db.set_cache(key, {'attempted': started, 'rows': rows or saved['rows']},
+                                     recommendations.SNAPSHOT_TTL)
+            finally:
+                with self._backend_lock:
+                    self._recommendation_pending = False
+
+        try:
+            Thread(target=worker, name='TUBEER-recommendations', daemon=True).start()
+        except RuntimeError:
+            self._recommendation_pending = False
+
     @staticmethod
     def _resume_position(pos):
         if (isinstance(pos, (list, tuple)) and len(pos) == 2
@@ -1206,10 +1249,17 @@ class IVInstance(object):
         except (TypeError, ValueError):
             limit = 20
         interval = min(240, max(5, _safe_get_float('home.recommendations.interval', 30))) * 60
-        key = selected.namespace + ':recommendation_trends'
+        key = selected.namespace + ':recommendation_trends:' + json.dumps(
+            [self.__locale__, self.__region__], separators=(',', ':'))
         saved = db.get_cache(key) or {}
-        trends = recommendations.snapshot(saved, now=time(), interval=interval,
-                 fetch=lambda: self._recommendation_trends(selected))
+        now = time()
+        if saved.get('rows'):
+            if now - saved.get('attempted', 0) >= interval:
+                self._refresh_recommendations(selected, key, saved)
+            trends = saved
+        else:
+            trends = recommendations.snapshot(saved, now=now, interval=interval,
+                     fetch=lambda: self._recommendation_trends(selected))
         if read_backend() != selected:
             return []
         if trends is not saved:

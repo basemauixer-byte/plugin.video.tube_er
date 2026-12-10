@@ -2,7 +2,7 @@
 
 
 <addon id="plugin.video.tube_er"
-       version="11.00.98"
+       version="11.00.99"
        name="[B][COLOR orange]| TUBE.ER |[/COLOR][/B]"
        provider-name="[COLOR orange][  Mau!X ER  ][/COLOR]">
 
@@ -262,6 +262,9 @@
         -->
 
         <news>
+            [B][COLOR orange][  UPDATE 11.00.99  ][/COLOR][/B]
+            • OPT : DOPORUČENÍ OBNOVUJÍ ULOŽENÉ TRENDY NA POZADÍ
+
             [B][COLOR orange][  UPDATE 11.00.98  ][/COLOR][/B]
             • FIX : POMOCNÁ DATA A KNIHOVNA POD DATA--TUBE
 
