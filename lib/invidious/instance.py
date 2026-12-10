@@ -512,8 +512,10 @@ class IVInstance(object):
             self._server_retry_at = 0
             return data
         except Exception as error:
-            status = getattr(getattr(error, 'response', None), 'status_code', None)
-            if status is None or status >= 500:
+            # TubeHausError stores the response code in .status, while
+            # requests.HTTPError exposes it on .response.status_code.
+            status = getattr(error, 'status', None) or getattr(getattr(error, 'response', None), 'status_code', None)
+            if not isinstance(status, int) or not 100 <= status < 600 or status >= 500:
                 self._server_retry_at = time() + 30
             self.logger.warning(f"PLAYBACK SERVER UNAVAILABLE ({type(error).__name__})")
             return None

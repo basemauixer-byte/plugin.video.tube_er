@@ -2,7 +2,7 @@
 
 
 <addon id="plugin.video.tube_er"
-       version="11.01.07"
+       version="11.01.08"
        name="[B][COLOR orange]| TUBE.ER |[/COLOR][/B]"
        provider-name="[COLOR orange][  Mau!X ER  ][/COLOR]">
 
@@ -262,6 +262,9 @@
         -->
 
         <news>
+            [B][COLOR orange][  UPDATE 11.01.08  ][/COLOR][/B]
+            • FIX : ODMÍTNUTÉ VIDEO NEPOZASTAVÍ SERVER PRO DALŠÍ VIDEO
+
             [B][COLOR orange][  UPDATE 11.01.07  ][/COLOR][/B]
             • OPT : MÉNĚ PRÁCE PŘI HLEDÁNÍ AF3 A PŘI SPUŠTĚNÍ TITULKŮ
 
