@@ -1199,20 +1199,6 @@ class IVInstance(object):
         return None
 
     @public
-    def resumePosition(self, video_id):
-        selected, native = self.backend, self.native
-        if native is None or not recommendations.VIDEO_ID.fullmatch(video_id or '') or read_backend() != selected:
-            return None
-        try:
-            data = native.positions([video_id])
-            if isinstance(data, dict) and read_backend() == selected:
-                return self._resume_position(data.get(video_id))
-        except TubeHausError as error:
-            if read_backend() == selected:
-                self.logger.warning(error)
-        return None
-
-    @public
     def resumeVideos(self, limit=12):
         selected, native = self.backend, self.native
         if native is None or read_backend() != selected:

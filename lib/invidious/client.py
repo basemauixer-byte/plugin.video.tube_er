@@ -291,9 +291,6 @@ class IVClient(object):
     def resourceUrls(self, urls, **kwargs):
         return self.__client__.instance.resourceUrls(urls, **kwargs)
 
-    def resumePosition(self, video_id, **kwargs):
-        return self.__client__.instance.resumePosition(video_id, **kwargs)
-
     def resumeVideos(self, limit, **kwargs):
         return self.__client__.instance.resumeVideos(limit, **kwargs)
 

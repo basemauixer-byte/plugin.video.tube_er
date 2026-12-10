@@ -1238,7 +1238,7 @@ class IVPlugin(Plugin):
         # TUBEHAUS :: Strip request identity before the existing resolver.
         tubehaus_request = kwargs.pop("tubehaus_request", None)
         playback_backend = read_backend()
-        resume_profile = kwargs.pop('resume_profile', None)
+        kwargs.pop('resume_profile', None)  # Old saved widget links.
         kwargs.pop('resume_start', None)  # Old saved widget links.
         kwargs.pop('resume_total', None)
         if not self._matches_shared_origin(playback_backend, kwargs.pop('tubehaus_origin', None)):
@@ -1264,12 +1264,6 @@ class IVPlugin(Plugin):
             if playback_backend.kind == 'tubehaus':
                 info = args[0].getVideoInfoTag()
                 info.setUniqueID(uuid4().hex, 'tubeer.playback')
-                if resume_profile == playback_backend.namespace and not tubehaus_request:
-                    pos = self.__client__.resumePosition(videoId, expected_profile=playback_backend.request_token)
-                    if read_backend() != playback_backend:
-                        return False
-                    if pos:
-                        info.setResumePoint(*pos)
             if music_radio and music and not is_fallback:
                 args[0].getVideoInfoTag().setUniqueID(music_radio, 'tubeer.radio')
             if tubehaus_request:
@@ -1289,7 +1283,7 @@ class IVPlugin(Plugin):
             try: handle = int(argv[1])
             except: handle = -1
 
-            if not is_fallback:
+            if not is_fallback and not (videoId and playback_backend.kind == 'tubehaus'):
                 norm_title = xbmc.getInfoLabel('Window(home).Property(TMDbHelper.ListItem.Title)') or xbmc.getInfoLabel('ListItem.Title') or xbmc.getInfoLabel('ListItem.OriginalTitle')
                 if norm_title:
                     show_notification(f"[COLOR limegreen]RESCUE[/COLOR]  [ HLEDÁM NÁHRADU  : {norm_title} ]", time=3000)
@@ -1617,11 +1611,7 @@ class IVPlugin(Plugin):
         items = []
         for video, artwork in zip(videos, artworks):
             item = self._create_listitem_for_video(video, artwork)
-            params = {'resume_profile': backend.namespace}
-            path = item.getPath() + '&' + urlencode(params)
-            item.setPath(path)
-            item.getVideoInfoTag().setResumePoint(video['resume_start'], video['resume_total'])
-            items.append((path, item, False))
+            items.append((item.getPath(), item, False))
         return current() and self.addDirectory(items, widgets=True)
 
     @action(category=49995, content='videos', cacheToDisc=False)

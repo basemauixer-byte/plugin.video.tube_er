@@ -55,7 +55,13 @@ Začni několika widgety a 12 položkami: méně karet a obrázků znamená mén
 
 <!-- coderabbit-ai-generated-section:v1:184797c56a371241c9a28fec6629d116826193b8b25e030050707d78cea6aec4 -->
 
-Odběry vyžadují přihlášený účet se sledovanými kanály. Pokračování ve sledování kontroluje nejvýše **36 posledních záznamů**. Po výběru karty stáhne aktuální pozici videa, aby fungovalo pokračování po sledování na jiném zařízení. Pokud platná pozice není dostupná, video začne od začátku. V kontextové nabídce lze **Odebrat z rozkoukaných** bez smazání historie. Synchronizaci historie lze zapnout v nastavení TUBE.ER.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:d82dfa48ca0d43f67b67f0f46c6a68d86f9e3d04773d5c2e084b18acaf72e7ef -->
+
+Odběry vyžadují přihlášený účet se sledovanými kanály. Pokračování ve sledování kontroluje nejvýše **36 posledních záznamů**. Karty slouží jako seznam rozkoukaných videí. Video se spustí od začátku bez dalšího dotazu na pozici. V kontextové nabídce lze **Odebrat z rozkoukaných** bez smazání historie. Synchronizaci historie lze zapnout v nastavení TUBE.ER.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 Kontextové nabídky videí zahrnují **Přehrát později** a **Odeslat stream**. Pokud je video součástí playlistu, má nabídka samostatnou akci **Odeslat playlist na zařízení**. Hudební widget nabízí **Text skladby**.
 
