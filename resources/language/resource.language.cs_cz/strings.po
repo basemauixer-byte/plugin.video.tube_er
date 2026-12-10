@@ -2350,3 +2350,837 @@ msgstr "Účet se změnil. Znovu otevři seznam a opakuj akci."
 msgctxt "#50038"
 msgid "Remove the saved position and keep the watch history?"
 msgstr "Odebrat uloženou pozici a ponechat historii sledování?"
+
+# Settings menu: headings, labels and help.
+
+msgctxt "#56005"
+msgid "[COLOR orange]►[/COLOR] CONNECTION"
+msgstr "[COLOR orange]►[/COLOR] PŘIPOJENÍ"
+
+msgctxt "#56006"
+msgid "[B][COLOR limegreen][ ACTIVE SERVER ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ AKTIVNÍ SERVER ][/COLOR][/B]"
+
+msgctxt "#56007"
+msgid "[B][COLOR limegreen][ INVIDIOUS SERVER ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ SERVER INVIDIOUS ][/COLOR][/B]"
+
+msgctxt "#56008"
+msgid "[B][COLOR limegreen][ NETWORK SETTINGS ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ NASTAVENÍ SÍTĚ ][/COLOR][/B]"
+
+msgctxt "#56009"
+msgid "[B][COLOR limegreen][ PROXY SERVER SETTINGS ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ NASTAVENÍ SERVERU PROXY ][/COLOR][/B]"
+
+msgctxt "#56010"
+msgid "[B][COLOR limegreen][ TUBEHAUS ACCOUNT ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ ÚČET TUBEHAUS ][/COLOR][/B]"
+
+msgctxt "#56011"
+msgid "[B][COLOR limegreen][ RECEIVER / CAST ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ PŘIJÍMAČ / CAST ][/COLOR][/B]"
+
+msgctxt "#56012"
+msgid "[B][COLOR limegreen][ DOWNLOADS ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ STAHOVÁNÍ ][/COLOR][/B]"
+
+msgctxt "#56013"
+msgid "[B][COLOR limegreen][ AUTOPLAY ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ AUTOMATICKÉ PŘEHRÁVÁNÍ ][/COLOR][/B]"
+
+msgctxt "#56014"
+msgid "[COLOR orange]►[/COLOR] INVIDIOUS"
+msgstr "[COLOR orange]►[/COLOR] INVIDIOUS"
+
+msgctxt "#56015"
+msgid "[B][COLOR limegreen][ INVIDIOUS SIGN-IN ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ PŘIHLÁŠENÍ K INVIDIOUS ][/COLOR][/B]"
+
+msgctxt "#56016"
+msgid "[B][COLOR limegreen][ INVIDIOUS SESSION ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ RELACE INVIDIOUS ][/COLOR][/B]"
+
+msgctxt "#56017"
+msgid "[B][COLOR limegreen][ FAVOURITES PLAYLIST ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ OBLÍBENÝ PLAYLIST ][/COLOR][/B]"
+
+msgctxt "#56018"
+msgid "[COLOR orange]►[/COLOR] SEARCH"
+msgstr "[COLOR orange]►[/COLOR] HLEDÁNÍ"
+
+msgctxt "#56019"
+msgid "[B][COLOR limegreen][ SEARCH HISTORY ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ HISTORIE HLEDÁNÍ ][/COLOR][/B]"
+
+msgctxt "#56020"
+msgid "[B][COLOR limegreen][ SEARCH LIMITS ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ LIMITY HLEDÁNÍ ][/COLOR][/B]"
+
+msgctxt "#56021"
+msgid "[B][COLOR limegreen][ QUERIES PARAMETERS ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ PARAMETRY VYHLEDÁVÁNÍ ][/COLOR][/B]"
+
+msgctxt "#56022"
+msgid "[B][COLOR limegreen][ REGIONAL SETTINGS ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ REGIONÁLNÍ NASTAVENÍ ][/COLOR][/B]"
+
+msgctxt "#56023"
+msgid "[COLOR orange]►[/COLOR] PLAYBACK"
+msgstr "[COLOR orange]►[/COLOR] PŘEHRÁVÁNÍ"
+
+msgctxt "#56024"
+msgid "[B][COLOR limegreen][ PLAYBACK SOURCE ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ ZDROJ PŘEHRÁVÁNÍ ][/COLOR][/B]"
+
+msgctxt "#56025"
+msgid "[B][COLOR limegreen][ MPEG-DASH ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ MPEG-DASH ][/COLOR][/B]"
+
+msgctxt "#56026"
+msgid "[B][COLOR limegreen][ HLS ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ HLS ][/COLOR][/B]"
+
+msgctxt "#56027"
+msgid "[B][COLOR limegreen][ VIDEO QUALITY ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ KVALITA VIDEA ][/COLOR][/B]"
+
+msgctxt "#56028"
+msgid "[B][COLOR limegreen][ • LEGACY MPEG-DASH : WITHOUT JAVASCRIPT ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ • LEGACY MPEG-DASH MODE : BEZ JAVASCRIPTU ][/COLOR][/B]"
+
+msgctxt "#56029"
+msgid "[B][COLOR limegreen][ SUBTITLES & TRANSLATION ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ TITULKY A PŘEKLAD ][/COLOR][/B]"
+
+msgctxt "#56030"
+msgid "[B][COLOR limegreen][ WATCH HISTORY ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ HISTORIE SLEDOVÁNÍ ][/COLOR][/B]"
+
+msgctxt "#56031"
+msgid "[B][COLOR limegreen][ SPONSORBLOCK ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ SPONSORBLOCK ][/COLOR][/B]"
+
+msgctxt "#56032"
+msgid "[COLOR orange]►[/COLOR] RADIO"
+msgstr "[COLOR orange]►[/COLOR] RÁDIA"
+
+msgctxt "#56033"
+msgid "[B][COLOR limegreen][ QUEUE LENGTH ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ DÉLKA FRONTY ][/COLOR][/B]"
+
+msgctxt "#56034"
+msgid "[B][COLOR limegreen][ MUSIC STYLES ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ HUDEBNÍ STYLY ][/COLOR][/B]"
+
+msgctxt "#56035"
+msgid "[B][COLOR limegreen][ SAVED RADIO ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ ULOŽENÁ RÁDIA ][/COLOR][/B]"
+
+msgctxt "#56036"
+msgid "[COLOR orange]►[/COLOR] CACHE & DATABASE"
+msgstr "[COLOR orange]►[/COLOR] CACHE A DATABÁZE"
+
+msgctxt "#56037"
+msgid "[B][COLOR limegreen][ QUICK ACTIONS ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ RYCHLÉ AKCE ][/COLOR][/B]"
+
+msgctxt "#56038"
+msgid "[B][COLOR limegreen][ SQLITE DATABASE ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ DATABÁZE SQLITE ][/COLOR][/B]"
+
+msgctxt "#56039"
+msgid "[B][COLOR limegreen][ ADD-ON CACHE ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ CACHE DOPLŇKU ][/COLOR][/B]"
+
+msgctxt "#56040"
+msgid "[B][COLOR limegreen][ CACHE LIFETIMES ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ PLATNOST CACHE ][/COLOR][/B]"
+
+msgctxt "#56041"
+msgid "[COLOR orange]►[/COLOR] INTERFACE"
+msgstr "[COLOR orange]►[/COLOR] ROZHRANÍ"
+
+msgctxt "#56042"
+msgid "[B][COLOR limegreen][ MENU PROFILES ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ PROFILY MENU ][/COLOR][/B]"
+
+msgctxt "#56043"
+msgid "[B][COLOR limegreen][ WIDGETS & RECOMMENDATIONS ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ WIDGETY A DOPORUČENÍ ][/COLOR][/B]"
+
+msgctxt "#56044"
+msgid "[B][COLOR limegreen][ HOME MENU ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ HLAVNÍ NABÍDKA ][/COLOR][/B]"
+
+msgctxt "#56045"
+msgid "[B][COLOR limegreen][ CONTENT LISTS ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ SEZNAMY OBSAHU ][/COLOR][/B]"
+
+msgctxt "#56046"
+msgid "[B][COLOR limegreen][ CONTEXT MENU ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ KONTEXTOVÁ NABÍDKA ][/COLOR][/B]"
+
+msgctxt "#56047"
+msgid "[COLOR orange]►[/COLOR] LIBRARY"
+msgstr "[COLOR orange]►[/COLOR] KNIHOVNA"
+
+msgctxt "#56048"
+msgid "[B][COLOR limegreen][ LIBRARY WIDGETS ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ WIDGETY KNIHOVNY ][/COLOR][/B]"
+
+msgctxt "#56049"
+msgid "[COLOR orange]►[/COLOR] YT-DLP / JS"
+msgstr "[COLOR orange]►[/COLOR] YT-DLP / JS"
+
+msgctxt "#56050"
+msgid "[B][COLOR limegreen][ JAVASCRIPT RUNTIMES ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ PROSTŘEDÍ JAVASCRIPTU ][/COLOR][/B]"
+
+msgctxt "#56051"
+msgid "[B][COLOR limegreen][ ADVANCED YT-DLP ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ POKROČILÉ VOLBY YT-DLP ][/COLOR][/B]"
+
+msgctxt "#56052"
+msgid "[B][COLOR limegreen][ YOUTUBE AGE VERIFICATION ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ OVĚŘENÍ VĚKU YOUTUBE ][/COLOR][/B]"
+
+msgctxt "#56053"
+msgid "[COLOR orange]►[/COLOR] AF3 VIEWS"
+msgstr "[COLOR orange]►[/COLOR] POHLEDY AF3"
+
+msgctxt "#56054"
+msgid "[B][COLOR limegreen][ DEFAULT VIEW ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ ZÁKLADNÍ POHLED ][/COLOR][/B]"
+
+msgctxt "#56055"
+msgid "[B][COLOR limegreen][ AF3 VIEWS BY SECTION ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ POHLEDY AF3 PODLE SEKCE ][/COLOR][/B]"
+
+msgctxt "#56056"
+msgid "[B][COLOR limegreen][ ARTWORK & BACKGROUNDS ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ NÁHLEDY A POZADÍ ][/COLOR][/B]"
+
+msgctxt "#56057"
+msgid "[B][COLOR limegreen][ AF3 / METADATA ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ AF3 / METADATA ][/COLOR][/B]"
+
+msgctxt "#56058"
+msgid "[COLOR orange]►[/COLOR] SHORTCUTS"
+msgstr "[COLOR orange]►[/COLOR] ZKRATKY"
+
+msgctxt "#56059"
+msgid "[B][COLOR limegreen][ DIALOGS & LINKS ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ DIALOGY A PŘECHODY ][/COLOR][/B]"
+
+msgctxt "#56060"
+msgid "[B][COLOR limegreen][ TOOLS & MANAGEMENT ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ NÁSTROJE A SPRÁVA ][/COLOR][/B]"
+
+msgctxt "#56061"
+msgid "Account, Cast receiver and downloads for TubeHaus."
+msgstr "Účet, přijímač a stahování TubeHaus."
+
+msgctxt "#56062"
+msgid "ACTIVE SERVER"
+msgstr "AKTIVNÍ SERVER"
+
+msgctxt "#56063"
+msgid "[B][COLOR orange][ SELECT ][/COLOR][/B] [COLOR white]PUBLIC INSTANCE[/COLOR]"
+msgstr "[B][COLOR orange][ VYBRAT ][/COLOR][/B] [COLOR white]VEŘEJNOU INSTANCI[/COLOR]"
+
+msgctxt "#56064"
+msgid "Invidious address including http:// or https://."
+msgstr "Adresa Invidious včetně http:// nebo https://."
+
+msgctxt "#56065"
+msgid "API PATH"
+msgstr "CESTA API"
+
+msgctxt "#56066"
+msgid "Relative path to the Invidious API, usually api/v1."
+msgstr "Relativní cesta k API Invidious, obvykle api/v1."
+
+msgctxt "#56067"
+msgid "Routes video through the Invidious proxy instead of connecting directly."
+msgstr "Přenáší video přes proxy Invidious místo přímého připojení."
+
+msgctxt "#56068"
+msgid "Network response timeout in seconds."
+msgstr "Čas čekání na síťovou odpověď v sekundách."
+
+msgctxt "#56069"
+msgid "PROXY [ HTTP ]"
+msgstr "PROXY [ HTTP ]"
+
+msgctxt "#56070"
+msgid "PROXY [ HTTPS ]"
+msgstr "PROXY [ HTTPS ]"
+
+msgctxt "#56071"
+msgid "HTTPS address of the TubeHaus server."
+msgstr "HTTPS adresa serveru TubeHaus."
+
+msgctxt "#56072"
+msgid "Username for the TubeHaus account."
+msgstr "Přihlašovací jméno k účtu TubeHaus."
+
+msgctxt "#56073"
+msgid "Password for the TubeHaus account. Kodi masks the characters on screen."
+msgstr "Heslo k účtu TubeHaus. Kodi při zobrazení znaky maskuje."
+
+msgctxt "#56074"
+msgid "STREAM RECEIVER"
+msgstr "PŘÍJEM STREAMŮ"
+
+msgctxt "#56075"
+msgid "RECEIVE FROM ALL ACCOUNTS"
+msgstr "PŘÍJEM ZE VŠECH ÚČTŮ"
+
+msgctxt "#56076"
+msgid "The internal receiver ID is managed automatically."
+msgstr "Interní ID přijímače se spravuje automaticky."
+
+msgctxt "#56077"
+msgid "[B][COLOR orange][ SELECT ][/COLOR][/B] [COLOR white]DOWNLOAD FOLDER[/COLOR]"
+msgstr "[B][COLOR orange][ VYBRAT ][/COLOR][/B] [COLOR white]SLOŽKU PRO STAHOVÁNÍ[/COLOR]"
+
+msgctxt "#56078"
+msgid "[B][COLOR orange][ SELECT ][/COLOR][/B] [COLOR white]TUBEHAUS AUTOPLAY PLAYLIST[/COLOR]"
+msgstr "[B][COLOR orange][ VYBRAT ][/COLOR][/B] [COLOR white]PLAYLIST TUBEHAUS PRO AUTOPLAY[/COLOR]"
+
+msgctxt "#56079"
+msgid "Opens the TubeHaus playlist picker for autoplay."
+msgstr "Otevře výběr playlistu TubeHaus pro automatické přehrávání."
+
+msgctxt "#56080"
+msgid "ID of the TubeHaus playlist used for autoplay."
+msgstr "ID playlistu TubeHaus pro automatické přehrávání."
+
+msgctxt "#56081"
+msgid "CONNECT TO SERVER"
+msgstr "PŘIPOJIT K SERVERU"
+
+msgctxt "#56082"
+msgid "Enables Invidious account features and private playlists."
+msgstr "Zapne práci s účtem a soukromými seznamy Invidious."
+
+msgctxt "#56083"
+msgid "Username or email for the Invidious account."
+msgstr "Přihlašovací jméno nebo e-mail k účtu Invidious."
+
+msgctxt "#56084"
+msgid "Password used to obtain a SID from the Invidious server."
+msgstr "Heslo pro získání SID na serveru Invidious."
+
+msgctxt "#56085"
+msgid "[B][COLOR orange][ SIGN IN ][/COLOR][/B] [COLOR white]GET SID[/COLOR]"
+msgstr "[B][COLOR orange][ PŘIHLÁSIT ][/COLOR][/B] [COLOR white]ZÍSKAT SID[/COLOR]"
+
+msgctxt "#56086"
+msgid "Signs in to Invidious and saves the returned SID."
+msgstr "Přihlásí se na Invidious a uloží získaný SID."
+
+msgctxt "#56087"
+msgid "Invidious session identifier, entered manually or obtained by signing in."
+msgstr "Ručně zadaný nebo získaný identifikátor relace Invidious."
+
+msgctxt "#56088"
+msgid "[B][COLOR orange][ SELECT ][/COLOR][/B] [COLOR white]FAVOURITES PLAYLIST[/COLOR]"
+msgstr "[B][COLOR orange][ VYBRAT ][/COLOR][/B] [COLOR white]OBLÍBENÝ PLAYLIST[/COLOR]"
+
+msgctxt "#56089"
+msgid "Opens the Invidious playlist picker for favourite videos."
+msgstr "Otevře výběr playlistu pro oblíbená videa v Invidious."
+
+msgctxt "#56090"
+msgid "ID of the Invidious playlist used for favourites."
+msgstr "ID playlistu pro oblíbená videa v Invidious."
+
+msgctxt "#56091"
+msgid "[B][COLOR orange][ SELECT ][/COLOR][/B] [COLOR white]AUTOPLAY PLAYLIST[/COLOR]"
+msgstr "[B][COLOR orange][ VYBRAT ][/COLOR][/B] [COLOR white]PLAYLIST PRO AUTOPLAY[/COLOR]"
+
+msgctxt "#56092"
+msgid "Opens the Invidious playlist picker for autoplay."
+msgstr "Otevře výběr playlistu pro automatické přehrávání v Invidious."
+
+msgctxt "#56093"
+msgid "ID of the Invidious playlist used for autoplay."
+msgstr "ID playlistu pro automatické přehrávání v Invidious."
+
+msgctxt "#56094"
+msgid "SAVE SEARCH HISTORY"
+msgstr "UKLÁDAT HISTORII HLEDÁNÍ"
+
+msgctxt "#56095"
+msgid "Saves recent queries in the local search history."
+msgstr "Ukládá nedávné dotazy do místní historie hledání."
+
+msgctxt "#56096"
+msgid "TUBE.ER: RESULTS PER PAGE"
+msgstr "TUBE.ER: VÝSLEDKY NA STRÁNKU"
+
+msgctxt "#56097"
+msgid "Number of results per page when searching inside the add-on."
+msgstr "Počet výsledků na stránku při hledání v doplňku."
+
+msgctxt "#56098"
+msgid "AF3: RESULT LIMIT"
+msgstr "AF3: LIMIT VÝSLEDKŮ"
+
+msgctxt "#56099"
+msgid "AF3: DELAY (MS)"
+msgstr "AF3: PRODLEVA (MS)"
+
+msgctxt "#56100"
+msgid "Delay before a new AF3 query in milliseconds. Valid cached results skip the delay."
+msgstr "Prodleva před novým dotazem AF3 v milisekundách. Platná cache čekání přeskočí."
+
+msgctxt "#56101"
+msgid "Chooses the type of content returned by search."
+msgstr "Určuje typ obsahu, který se má při hledání vracet."
+
+msgctxt "#56102"
+msgid "Chooses the order in which the server returns search results."
+msgstr "Určuje pořadí, ve kterém server vrací výsledky hledání."
+
+msgctxt "#56103"
+msgid "[B][COLOR orange][ SELECT ][/COLOR][/B] [COLOR white]LANGUAGE[/COLOR]"
+msgstr "[B][COLOR orange][ VYBRAT ][/COLOR][/B] [COLOR white]JAZYK[/COLOR]"
+
+msgctxt "#56104"
+msgid "Opens the language picker for server requests."
+msgstr "Otevře výběr jazyka požadavků na server."
+
+msgctxt "#56105"
+msgid "[B][COLOR orange][ SELECT ][/COLOR][/B] [COLOR white]REGION[/COLOR]"
+msgstr "[B][COLOR orange][ VYBRAT ][/COLOR][/B] [COLOR white]REGION[/COLOR]"
+
+msgctxt "#56106"
+msgid "Opens the region picker for search and server listings."
+msgstr "Otevře výběr regionu pro vyhledávání a nabídky serveru."
+
+msgctxt "#56107"
+msgid "Internal language code set by the language picker."
+msgstr "Interní kód jazyka nastavený výběrem jazyka."
+
+msgctxt "#56108"
+msgid "Shows the current language. Use the language picker to change it."
+msgstr "Zobrazuje současný jazyk. Změň ho pomocí volby Vybrat jazyk."
+
+msgctxt "#56109"
+msgid "Internal region code set by the region picker."
+msgstr "Interní kód regionu nastavený výběrem regionu."
+
+msgctxt "#56110"
+msgid "Shows the current region. Use the region picker to change it."
+msgstr "Zobrazuje současný region. Změň ho pomocí volby Vybrat region."
+
+msgctxt "#56111"
+msgid "SERVER TIMEOUT (S)"
+msgstr "ČASOVÝ LIMIT SERVERU (S)"
+
+msgctxt "#56112"
+msgid "VERIFY STREAM BEFORE PLAYBACK"
+msgstr "OVĚŘIT STREAM PŘED STARTEM"
+
+msgctxt "#56113"
+msgid "ENABLE MPEG-DASH"
+msgstr "POVOLIT MPEG-DASH"
+
+msgctxt "#56114"
+msgid "Allows adaptive MPEG-DASH playback when available."
+msgstr "Povolí adaptivní přehrávání MPEG-DASH, pokud je dostupné."
+
+msgctxt "#56115"
+msgid "Maximum resolution for adaptive stream selection."
+msgstr "Horní hranice rozlišení pro výběr adaptivního streamu."
+
+msgctxt "#56116"
+msgid "PREFER AAC"
+msgstr "PREFEROVAT AAC"
+
+msgctxt "#56117"
+msgid "Prefers AAC over Opus audio when selecting HLS."
+msgstr "Při výběru HLS upřednostní AAC před zvukem Opus."
+
+msgctxt "#56118"
+msgid "PREFER HLS"
+msgstr "PREFEROVAT HLS"
+
+msgctxt "#56119"
+msgid "Prefers an available HLS stream."
+msgstr "Upřednostní dostupný stream HLS."
+
+msgctxt "#56120"
+msgid "ASK FOR QUALITY"
+msgstr "PTÁT SE NA KVALITU"
+
+msgctxt "#56121"
+msgid "Opens the quality picker before playback."
+msgstr "Otevře výběr kvality před přehráváním."
+
+msgctxt "#56122"
+msgid "Default quality when playback starts without a manual selection."
+msgstr "Výchozí kvalita při přehrávání bez ručního výběru."
+
+msgctxt "#56123"
+msgid "FORMAT SELECTOR"
+msgstr "VÝRAZ PRO FORMÁT"
+
+msgctxt "#56124"
+msgid "yt-dlp format selector used with custom quality."
+msgstr "Výraz yt-dlp pro výběr formátu při nastavené vlastní kvalitě."
+
+msgctxt "#56125"
+msgid "AUTOMATIC TRANSLATION"
+msgstr "AUTOMATICKÝ PŘEKLAD"
+
+msgctxt "#56126"
+msgid "Enables machine translation when subtitle source is set to automatic."
+msgstr "Povolí automatický překlad při automatickém výběru zdroje titulků."
+
+msgctxt "#56127"
+msgid "TRANSLATION LANGUAGE"
+msgstr "JAZYK PŘEKLADU"
+
+msgctxt "#56128"
+msgid "Translation target as a language code, for example cs or en."
+msgstr "Cílový jazyk překladu podle jazykového kódu, například cs nebo en."
+
+msgctxt "#56129"
+msgid "SUBTITLE RETENTION (H)"
+msgstr "UCHOVÁNÍ TITULKŮ (H)"
+
+msgctxt "#56130"
+msgid "SYNC WATCH HISTORY"
+msgstr "SYNCHRONIZOVAT HISTORII"
+
+msgctxt "#56131"
+msgid "Enables watch history sync; TubeHaus also stores playback positions."
+msgstr "Povolí odesílání historie sledování; v TubeHaus se ukládá i pozice."
+
+msgctxt "#56132"
+msgid "[B][COLOR orange][ SET ][/COLOR][/B] [COLOR white]SPONSORBLOCK[/COLOR]"
+msgstr "[B][COLOR orange][ NASTAVIT ][/COLOR][/B] [COLOR white]SPONSORBLOCK[/COLOR]"
+
+msgctxt "#56133"
+msgid "Opens settings for the installed SponsorBlock add-on."
+msgstr "Otevře nastavení nainstalovaného doplňku SponsorBlock."
+
+msgctxt "#56134"
+msgid "[COLOR orange]![/COLOR] SPONSORBLOCK REQUIRED"
+msgstr "[COLOR orange]![/COLOR] CHYBÍ SPONSORBLOCK"
+
+msgctxt "#56135"
+msgid "Install and enable service.sponsorblock to skip segments."
+msgstr "Pro přeskakování segmentů nainstaluj a povol service.sponsorblock."
+
+msgctxt "#56136"
+msgid "ENABLE SPONSORBLOCK"
+msgstr "POVOLIT SPONSORBLOCK"
+
+msgctxt "#56137"
+msgid "Enables segment skipping through SponsorBlock."
+msgstr "Zapne podporu přeskakování segmentů přes SponsorBlock."
+
+msgctxt "#56138"
+msgid "TRACK COUNT"
+msgstr "POČET SKLADEB"
+
+msgctxt "#56139"
+msgid "Sets the number of tracks in a generated music queue."
+msgstr "Určuje počet skladeb v generované hudební frontě."
+
+msgctxt "#56140"
+msgid "RADIO STYLES"
+msgstr "STYLY RÁDIA"
+
+msgctxt "#56141"
+msgid "Music styles for radio. Separate them with commas."
+msgstr "Hudební styly pro rádia. Odděluj čárkou."
+
+msgctxt "#56142"
+msgid "RANDOM STYLE POOL"
+msgstr "STYLY PRO NÁHODNÝ VÝBĚR"
+
+msgctxt "#56143"
+msgid "Pool of styles for random music selection. Separate them with commas."
+msgstr "Seznam stylů pro náhodný hudební výběr. Odděluj čárkou."
+
+msgctxt "#56144"
+msgid "CACHE RADIO PLAYLISTS"
+msgstr "UKLÁDAT RÁDIA"
+
+msgctxt "#56145"
+msgid "Saves generated radio playlists for reuse."
+msgstr "Ukládá vygenerované playlisty rádií pro další použití."
+
+msgctxt "#56146"
+msgid "[B][COLOR orange][ OPEN ][/COLOR][/B] [COLOR white]SAVED RADIO[/COLOR]"
+msgstr "[B][COLOR orange][ OTEVŘÍT ][/COLOR][/B] [COLOR white]ULOŽENÁ RÁDIA[/COLOR]"
+
+msgctxt "#56147"
+msgid "LIFETIME (H)"
+msgstr "PLATNOST (H)"
+
+msgctxt "#56148"
+msgid "How long radio playlists stay cached, in hours."
+msgstr "Doba uložení playlistu rádia v hodinách."
+
+msgctxt "#56149"
+msgid "MAXIMUM PLAYLISTS"
+msgstr "MAXIMUM PLAYLISTŮ"
+
+msgctxt "#56150"
+msgid "Maximum number of radio playlists kept in the cache."
+msgstr "Nejvyšší počet playlistů rádia v mezipaměti."
+
+msgctxt "#56151"
+msgid "[B][COLOR red][ CLEAR ][/COLOR][/B] [COLOR white]ADD-ON CACHE[/COLOR]"
+msgstr "[B][COLOR red][ VYMAZAT ][/COLOR][/B] [COLOR white]CACHE DOPLŇKU[/COLOR]"
+
+msgctxt "#56152"
+msgid "Immediately clears temporary add-on data. The next visit loads it again."
+msgstr "Okamžitě vymaže dočasná data doplňku. Další otevření je načte znovu."
+
+msgctxt "#56153"
+msgid "ENABLE CACHE"
+msgstr "POVOLIT CACHE"
+
+msgctxt "#56154"
+msgid "Caches temporary results so the same requests do not have to be repeated."
+msgstr "Ukládá dočasné výsledky, aby se stejné požadavky nemusely opakovat."
+
+msgctxt "#56155"
+msgid "GENERAL CACHE (H)"
+msgstr "OBECNÁ CACHE (H)"
+
+msgctxt "#56156"
+msgid "PLAYLISTS (H)"
+msgstr "PLAYLISTY (H)"
+
+msgctxt "#56157"
+msgid "CHANNELS (H)"
+msgstr "KANÁLY (H)"
+
+msgctxt "#56158"
+msgid "[B][COLOR orange][ VIEW ][/COLOR][/B] [COLOR white]DIAGNOSTICS[/COLOR]"
+msgstr "[B][COLOR orange][ ZOBRAZIT ][/COLOR][/B] [COLOR white]DIAGNOSTIKU[/COLOR]"
+
+msgctxt "#56159"
+msgid "[B][COLOR orange][ OPEN ][/COLOR][/B] [COLOR white]RECOMMENDED MUSIC[/COLOR]"
+msgstr "[B][COLOR orange][ OTEVŘÍT ][/COLOR][/B] [COLOR white]DOPORUČENOU HUDBU[/COLOR]"
+
+msgctxt "#56160"
+msgid "[B][COLOR orange][ OPEN ][/COLOR][/B] [COLOR white]FAVOURITE TRACKS[/COLOR]"
+msgstr "[B][COLOR orange][ OTEVŘÍT ][/COLOR][/B] [COLOR white]OBLÍBENÉ SKLADBY[/COLOR]"
+
+msgctxt "#56161"
+msgid "[B][COLOR orange][ PLAY ][/COLOR][/B] [COLOR white]SHUFFLED MUSIC TIPS[/COLOR]"
+msgstr "[B][COLOR orange][ PŘEHRÁT ][/COLOR][/B] [COLOR white]HUDEBNÍ TIPY NÁHODNĚ[/COLOR]"
+
+msgctxt "#56162"
+msgid "TRACKS IN WIDGET"
+msgstr "SKLADBY VE WIDGETU"
+
+msgctxt "#56163"
+msgid "MUSIC REFRESH (H)"
+msgstr "OBNOVA HUDBY (H)"
+
+msgctxt "#56164"
+msgid "RECOMMENDATION REFRESH (MIN)"
+msgstr "OBNOVA DOPORUČENÍ (MIN)"
+
+msgctxt "#56165"
+msgid "[COLOR white]|[/COLOR][COLOR orange]►[/COLOR] [B]SERVER MANAGEMENT[/B]"
+msgstr "[COLOR white]|[/COLOR][COLOR orange]►[/COLOR] [B]SPRÁVA SERVERU[/B]"
+
+msgctxt "#56166"
+msgid "Shows server management in the home menu."
+msgstr "Zobrazí položku pro správu serveru v hlavní nabídce."
+
+msgctxt "#56167"
+msgid "[COLOR white]|[/COLOR][COLOR orange]►[/COLOR] [B]SERVER SWITCHER[/B]"
+msgstr "[COLOR white]|[/COLOR][COLOR orange]►[/COLOR] [B]PŘEPÍNAČ SERVERU[/B]"
+
+msgctxt "#56168"
+msgid "[COLOR white]|[/COLOR][COLOR orange]►[/COLOR] [B]MENU ARTWORK[/B]"
+msgstr "[COLOR white]|[/COLOR][COLOR orange]►[/COLOR] [B]GRAFIKA NABÍDKY[/B]"
+
+msgctxt "#56169"
+msgid "[COLOR white]|[/COLOR][COLOR orange]►[/COLOR] [B]LIBRARY[/B]"
+msgstr "[COLOR white]|[/COLOR][COLOR orange]►[/COLOR] [B]KNIHOVNA[/B]"
+
+msgctxt "#56170"
+msgid "Shows the local library in the custom menu profile."
+msgstr "Zobrazí místní knihovnu ve vlastním profilu nabídky."
+
+msgctxt "#56171"
+msgid "[COLOR white]|[/COLOR][COLOR orange]►[/COLOR] [B]RADIO[/B]"
+msgstr "[COLOR white]|[/COLOR][COLOR orange]►[/COLOR] [B]RÁDIA[/B]"
+
+msgctxt "#56172"
+msgid "Shows radio in the custom menu profile."
+msgstr "Zobrazí rádia ve vlastním profilu nabídky."
+
+msgctxt "#56173"
+msgid "[COLOR white]|[/COLOR][COLOR orange]►[/COLOR] [B]CHANNELS[/B]"
+msgstr "[COLOR white]|[/COLOR][COLOR orange]►[/COLOR] [B]KANÁLY[/B]"
+
+msgctxt "#56174"
+msgid "Shows channels in the custom menu profile."
+msgstr "Zobrazí kanály ve vlastním profilu nabídky."
+
+msgctxt "#56175"
+msgid "[COLOR white]|[/COLOR][COLOR orange]►[/COLOR] [B]POPULAR[/B]"
+msgstr "[COLOR white]|[/COLOR][COLOR orange]►[/COLOR] [B]POPULÁRNÍ[/B]"
+
+msgctxt "#56176"
+msgid "Shows popular videos in the custom menu profile."
+msgstr "Zobrazí populární videa ve vlastním profilu nabídky."
+
+msgctxt "#56177"
+msgid "[COLOR white]|[/COLOR][COLOR orange]►[/COLOR] [B]TRENDING[/B]"
+msgstr "[COLOR white]|[/COLOR][COLOR orange]►[/COLOR] [B]TRENDY[/B]"
+
+msgctxt "#56178"
+msgid "Shows trending videos in the custom menu profile."
+msgstr "Zobrazí trendy ve vlastním profilu nabídky."
+
+msgctxt "#56179"
+msgid "[COLOR white]|[/COLOR][COLOR orange]►[/COLOR] [B]SETTINGS[/B]"
+msgstr "[COLOR white]|[/COLOR][COLOR orange]►[/COLOR] [B]NASTAVENÍ[/B]"
+
+msgctxt "#56180"
+msgid "Shows the settings shortcut in the custom menu profile."
+msgstr "Zobrazí vstup do nastavení ve vlastním profilu nabídky."
+
+msgctxt "#56181"
+msgid "Number of items per page when browsing a playlist."
+msgstr "Počet položek na stránku při prohlížení playlistu."
+
+msgctxt "#56182"
+msgid "HIDE AUTOMATIC MIXES"
+msgstr "SKRÝT AUTOMATICKÉ MIXY"
+
+msgctxt "#56183"
+msgid "[B][COLOR orange][ SET ][/COLOR][/B] [COLOR white]YT-DLP[/COLOR]"
+msgstr "[B][COLOR orange][ NASTAVIT ][/COLOR][/B] [COLOR white]YT-DLP[/COLOR]"
+
+msgctxt "#56184"
+msgid "Opens settings for the installed service.yt-dlp add-on."
+msgstr "Otevře nastavení nainstalovaného doplňku service.yt-dlp."
+
+msgctxt "#56185"
+msgid "[COLOR orange]![/COLOR] SERVICE.YT-DLP REQUIRED"
+msgstr "[COLOR orange]![/COLOR] CHYBÍ SERVICE.YT-DLP"
+
+msgctxt "#56186"
+msgid "Install and enable service.yt-dlp for direct YouTube playback."
+msgstr "Pro přehrávání přímo z YouTube nainstaluj a povol service.yt-dlp."
+
+msgctxt "#56187"
+msgid "Adds direct playback from YouTube through service.yt-dlp to the context menu."
+msgstr "Přidá do kontextové nabídky přehrávání přímo z YouTube přes service.yt-dlp."
+
+msgctxt "#56188"
+msgid "Adds playback in the YouTube add-on to the context menu."
+msgstr "Přidá do kontextové nabídky přehrávání v doplňku YouTube."
+
+msgctxt "#56189"
+msgid "[B][COLOR orange][ OPEN ][/COLOR][/B] [COLOR white]WIDGET PLAYLISTS[/COLOR]"
+msgstr "[B][COLOR orange][ OTEVŘÍT ][/COLOR][/B] [COLOR white]PLAYLISTY PRO WIDGETY[/COLOR]"
+
+msgctxt "#56190"
+msgid "[B][COLOR orange][ OPEN ][/COLOR][/B] [COLOR white]LOCAL LIBRARY[/COLOR]"
+msgstr "[B][COLOR orange][ OTEVŘÍT ][/COLOR][/B] [COLOR white]MÍSTNÍ KNIHOVNU[/COLOR]"
+
+msgctxt "#56191"
+msgid "[B][COLOR orange][ IMPORT ][/COLOR][/B] [COLOR white]LINKS & BACKUPS[/COLOR]"
+msgstr "[B][COLOR orange][ IMPORT ][/COLOR][/B] [COLOR white]ODKAZŮ A ZÁLOH[/COLOR]"
+
+msgctxt "#56192"
+msgid "Opens the dialog for importing links or a backup into the local library."
+msgstr "Otevře dialog pro import odkazů nebo zálohy do místní knihovny."
+
+msgctxt "#56193"
+msgid "[B][COLOR orange][ EXPORT ][/COLOR][/B] [COLOR white]PLAYLIST BACKUP[/COLOR]"
+msgstr "[B][COLOR orange][ EXPORT ][/COLOR][/B] [COLOR white]ZÁLOHY PLAYLISTŮ[/COLOR]"
+
+msgctxt "#56194"
+msgid "Opens local library export to create a backup."
+msgstr "Otevře export místní knihovny pro vytvoření zálohy."
+
+msgctxt "#56195"
+msgid "VIDEOS IN WIDGET"
+msgstr "VIDEA VE WIDGETU"
+
+msgctxt "#56196"
+msgid "VIDEO THUMBNAILS"
+msgstr "NÁHLEDY VIDEÍ"
+
+msgctxt "#56197"
+msgid "[B][COLOR orange][ TEST ][/COLOR][/B] [COLOR white]JS RUNTIMES[/COLOR]"
+msgstr "[B][COLOR orange][ TEST ][/COLOR][/B] [COLOR white]PROSTŘEDÍ JS[/COLOR]"
+
+msgctxt "#56198"
+msgid "Tests available JavaScript runtimes."
+msgstr "Spustí test dostupných prostředí JavaScriptu."
+
+msgctxt "#56199"
+msgid "[B][COLOR orange][ VIEW ][/COLOR][/B] [COLOR white]JS RUNTIME HELP[/COLOR]"
+msgstr "[B][COLOR orange][ ZOBRAZIT ][/COLOR][/B] [COLOR white]NÁPOVĚDU K JS[/COLOR]"
+
+msgctxt "#56200"
+msgid "Opens the JavaScript runtime help."
+msgstr "Otevře nápovědu k prostředím JavaScriptu."
+
+msgctxt "#56201"
+msgid "ENABLE JS RUNTIMES"
+msgstr "POVOLIT PROSTŘEDÍ JS"
+
+msgctxt "#56202"
+msgid "Allows yt-dlp to use JavaScript runtimes during extraction."
+msgstr "Povolí použití prostředí JavaScriptu při extrakci přes yt-dlp."
+
+msgctxt "#56203"
+msgid "PREFERRED JS RUNTIME"
+msgstr "PREFEROVANÉ PROSTŘEDÍ JS"
+
+msgctxt "#56204"
+msgid "Chooses the preferred JavaScript runtime for yt-dlp."
+msgstr "Určuje preferované prostředí JavaScriptu pro yt-dlp."
+
+msgctxt "#56205"
+msgid "REMOTE COMPONENTS"
+msgstr "VZDÁLENÉ KOMPONENTY"
+
+msgctxt "#56206"
+msgid "PLAYER CLIENTS"
+msgstr "KLIENTI PŘEHRÁVAČE"
+
+msgctxt "#56207"
+msgid "COOKIES.TXT FILE"
+msgstr "SOUBOR COOKIES.TXT"
+
+msgctxt "#56208"
+msgid "Sets the directory content type used by the skin to select a view."
+msgstr "Nastavuje typ obsahu adresářů pro výběr pohledu skinu."
+
+msgctxt "#56209"
+msgid "FORCE VIEW ID"
+msgstr "VYNUTIT ID POHLEDU"
+
+msgctxt "#56210"
+msgid "SEARCH VIEW ID"
+msgstr "ID POHLEDU HLEDÁNÍ"
+
+msgctxt "#56211"
+msgid "HISTORY & LISTEN AGAIN"
+msgstr "HISTORIE A POSLECH ZNOVU"
+
+msgctxt "#56212"
+msgid "CHANNEL AS STUDIO"
+msgstr "KANÁL JAKO STUDIO"
