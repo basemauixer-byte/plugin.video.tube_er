@@ -3200,3 +3200,63 @@ msgstr "[COLOR white]|[/COLOR][COLOR orange]►[/COLOR] [B]ZOBRAZIT : PŘEHRÁT 
 msgctxt "#56216"
 msgid "Shows the server switcher in the home menu. The widgets-only profile hides it."
 msgstr "Zobrazí přepínač serveru v hlavní nabídce. Profil Pouze widgety jej skryje."
+
+msgctxt "#56220"
+msgid "[B][COLOR limegreen][ DIAGNOSTICS ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ DIAGNOSTIKA ][/COLOR][/B]"
+
+msgctxt "#56221"
+msgid "[B][COLOR orange][ OPEN ][/COLOR][/B] [COLOR white]PERFORMANCE DIAGNOSTICS[/COLOR]"
+msgstr "[B][COLOR orange][ OTEVŘÍT ][/COLOR][/B] [COLOR white]DIAGNOSTIKU ODEZVY[/COLOR]"
+
+msgctxt "#56222"
+msgid "Show recent playback, widget and search timings. Kodi command (e.g. Yatse): RunScript(plugin.video.tube_er,showDiagnostics)"
+msgstr "Zobrazí časy přehrávání, widgetu a hledání. Příkaz Kodi (např. Yatse): RunScript(plugin.video.tube_er,showDiagnostics)"
+
+msgctxt "#56223"
+msgid "[B][COLOR orange]►[/COLOR] [COLOR white]TUBE.ER  |  PERFORMANCE DIAGNOSTICS[/COLOR][/B]"
+msgstr "[B][COLOR orange]►[/COLOR] [COLOR white]TUBE.ER  |  DIAGNOSTIKA ODEZVY[/COLOR][/B]"
+
+msgctxt "#56224"
+msgid "LAST WIDGET LOAD"
+msgstr "POSLEDNÍ NAČTENÍ WIDGETU"
+
+msgctxt "#56225"
+msgid "Waiting for service lock"
+msgstr "Čekání na zámek služby"
+
+msgctxt "#56226"
+msgid "Server metadata"
+msgstr "Metadata ze serveru"
+
+msgctxt "#56227"
+msgid "Stream preparation"
+msgstr "Příprava streamu"
+
+msgctxt "#56228"
+msgid "SERVER"
+msgstr "SERVER"
+
+msgctxt "#56229"
+msgid "SUBSCRIPTIONS"
+msgstr "ODBĚRY"
+
+msgctxt "#56230"
+msgid "CONTINUE WATCHING"
+msgstr "POKRAČOVAT VE SLEDOVÁNÍ"
+
+msgctxt "#56231"
+msgid "RECOMMENDATIONS"
+msgstr "DOPORUČENO"
+
+msgctxt "#56232"
+msgid "MUSIC RECOMMENDATIONS"
+msgstr "DOPORUČENÁ HUDBA"
+
+msgctxt "#56233"
+msgid "LOCAL LIBRARY"
+msgstr "MÍSTNÍ KNIHOVNA"
+
+msgctxt "#56234"
+msgid "Current Kodi session. Opening diagnostics sends no requests. Playback shows the last route tried; its elapsed time excludes lock wait and time to first frame. Widget timings cover building the list in TUBE.ER."
+msgstr "Aktuální relace Kodi. Otevření diagnostiky nic nestahuje. Čas přehrávání platí pro poslední použitou cestu bez čekání na zámek a bez času do prvního snímku. Čas widgetu zahrnuje sestavení nabídky v TUBE.ER."

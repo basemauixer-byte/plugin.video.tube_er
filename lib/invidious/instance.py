@@ -86,19 +86,25 @@ from iapc import (
 )
 
 from time import (
-    time
+    perf_counter, time
 )
 
 
 
 
 
-def public(func):
+def public(func=None, *, measure_wait=False):
+    if func is None:
+        return lambda target: public(target, measure_wait=measure_wait)
+
     @iapc_public
     @wraps(func)
     def guarded(self, *args, **kwargs):
         expected_profile = kwargs.pop('expected_profile', None)
+        started = perf_counter() if measure_wait else None
         with self._backend_lock:
+            if started is not None:
+                kwargs['_lock_wait'] = perf_counter() - started
             self._ensure_backend()
             if expected_profile is not None and expected_profile != self.backend.request_token:
                 return None
@@ -512,8 +518,8 @@ class IVInstance(object):
             self.logger.warning(f"PLAYBACK SERVER UNAVAILABLE ({type(error).__name__})")
             return None
 
-    @public
-    def video(self, **kwargs):
+    @public(measure_wait=True)
+    def video(self, *, _lock_wait=0, **kwargs):
         videoId = kwargs.pop('videoId', None)
         if not videoId:
             return None
@@ -536,21 +542,35 @@ class IVInstance(object):
             mode = 'local'
 
         def attempt(route):
-            started = time()
+            started = perf_counter()
+            stages = {'wait': _lock_wait}
             try:
                 if route == 'server':
-                    data = self._load_playback_video(videoId, timeout, cooldown=mode == 'auto')
-                    result = self.__ytdlp__.server_video(data, videoId, **kwargs)
+                    try:
+                        data = self._load_playback_video(videoId, timeout, cooldown=mode == 'auto')
+                    finally:
+                        stages['metadata'] = perf_counter() - started
+                    preparing = perf_counter()
+                    try:
+                        result = self.__ytdlp__.server_video(data, videoId, **kwargs)
+                    finally:
+                        stages['prepare'] = perf_counter() - preparing
                     if result and selected_backend.kind == 'tubehaus' and read_backend() == selected_backend:
                         result['history_metadata'] = TubeHausAPI.metadata(data)
                         self._remember_recommendations(selected_backend, videoId, data)
                 else:
-                    result = self.__ytdlp__.video(videoId, use_service=route == 'service', **kwargs)
+                    try:
+                        result = self.__ytdlp__.video(videoId, use_service=route == 'service', **kwargs)
+                    finally:
+                        stages['prepare'] = perf_counter() - started
             except Exception as error:
-                record_event('playback', route, 'error', time() - started, type(error).__name__)
+                record_event('playback', route, 'error', perf_counter() - started,
+                             type(error).__name__, stages=stages)
                 raise
-            record_event('playback', route, 'ready' if result and result.get('url') else 'unavailable', time() - started)
-            self.logger.info(f"PLAYBACK {route.upper()} {'READY' if result else 'UNAVAILABLE'} [{time() - started:.2f}s]")
+            elapsed = perf_counter() - started
+            record_event('playback', route, 'ready' if result and result.get('url') else 'unavailable',
+                         elapsed, stages=stages)
+            self.logger.info(f"PLAYBACK {route.upper()} {'READY' if result else 'UNAVAILABLE'} [{elapsed:.2f}s]")
             return result
 
         return resolve_playback(mode, {route: lambda route=route: attempt(route)

@@ -33,7 +33,7 @@ from invidious.artwork import select_video_artwork, resolve_video_artworks
 from invidious.resource_proxy import media_url
 import xbmcaddon
 import xbmcplugin
-from invidious.diagnostics import record_event
+from invidious.diagnostics import record_event, track_widget
 from invidious.search_data import search_rows
 from invidious.interface import home_options
 from invidious.library_ui import LibraryUI
@@ -1364,6 +1364,7 @@ class IVPlugin(Plugin):
             return self.addSettings()
         return False
 
+    @track_widget('feed', require_widgets=True)
     @action(category=30100, cacheToDisc=False)
     def feed(self, **kwargs):
         if "page" in kwargs: self.__updateListing__ = True
@@ -1582,6 +1583,7 @@ class IVPlugin(Plugin):
         from invidious.music_ui import MusicUI
         return MusicUI(self).browse(**kwargs)
 
+    @track_widget('music', skip_preview=True)
     @action(category=50000, content='videos', cacheToDisc=False)
     def music_recommendations(self, limit=None, source='topic', preview=False, page=1, widget_more=False, **kwargs):
         from invidious.music_ui import MusicUI
@@ -1594,6 +1596,7 @@ class IVPlugin(Plugin):
         from invidious.music_ui import MusicUI
         return MusicUI(self).refresh_widget(target, videoId, source)
 
+    @track_widget('resume')
     @action(category=50031, content='videos', cacheToDisc=False)
     def resume_widget(self, limit=12, **kwargs):
         backend = read_backend()
@@ -1614,6 +1617,7 @@ class IVPlugin(Plugin):
             items.append((item.getPath(), item, False))
         return current() and self.addDirectory(items, widgets=True)
 
+    @track_widget('recommendations', require_widgets=True)
     @action(category=49995, content='videos', cacheToDisc=False)
     def home_recommendations(self, widgets='', limit=None, **kwargs):
         backend = read_backend()
@@ -1688,10 +1692,12 @@ class IVPlugin(Plugin):
             show_notification(localizedString(46166), is_error=True)
             return False
 
+    @track_widget('library', require_widgets=True)
     @action(category=46100, cacheToDisc=False)
     def local_playlists(self, **kwargs):
         return LibraryUI(self).browse(widgets=str(kwargs.get('widgets', '')).lower() == 'true')
 
+    @track_widget('library', require_widgets=True)
     @action(category=46100, cacheToDisc=False)
     def local_playlist(self, playlistId=None, **kwargs):
         if not playlistId:

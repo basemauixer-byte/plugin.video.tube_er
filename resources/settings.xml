@@ -752,11 +752,6 @@
 
         <category id="interface" label="56041">
             <group id="quick_actions" label="56037">
-                <setting id="showDiagnostics" type="action" label="56158" help="45809">
-                    <level>0</level>
-                    <data>RunScript($ID,showDiagnostics)</data>
-                    <control type="button" format="action" />
-                </setting>
                 <setting id="home.music_widget" type="action" label="56159" help="50001">
                     <level>0</level>
                     <data>ActivateWindow(Videos,plugin://plugin.video.tube_er/?action=music_recommendations&amp;preview=true,return)</data>
@@ -771,6 +766,13 @@
                     <level>0</level>
                     <data>RunPlugin(plugin://plugin.video.tube_er/?action=tubehaus_radio&amp;kind=all_tips&amp;mode=expanded_shuffle)</data>
                     <control type="button" format="action"><close>true</close></control>
+                </setting>
+            </group>
+            <group id="diagnostics" label="56220">
+                <setting id="showDiagnostics" type="action" label="56221" help="56222">
+                    <level>0</level>
+                    <data>RunScript($ID,showDiagnostics)</data>
+                    <control type="button" format="action" />
                 </setting>
             </group>
             <group id="interface_profiles" label="56042">
@@ -1301,7 +1303,7 @@
                         <dependency type="enable" setting="playlist.cache.enabled" operator="is">true</dependency>
                     </dependencies>
                 </setting>
-                <setting id="starter_showDiagnostics" type="action" label="56158" help="55319">
+                <setting id="starter_showDiagnostics" type="action" label="56221" help="56222">
                     <level>0</level>
                     <data>RunScript(plugin.video.tube_er,showDiagnostics)</data>
                     <control type="button" format="action" />

@@ -3248,3 +3248,63 @@ msgstr "[COLOR white]|[/COLOR][COLOR orange]►[/COLOR] [B]SHOW : PLAY WITH YOUT
 msgctxt "#56216"
 msgid "Shows the server switcher in the home menu. The widgets-only profile hides it."
 msgstr "Shows the server switcher in the home menu. The widgets-only profile hides it."
+
+msgctxt "#56220"
+msgid "[B][COLOR limegreen][ DIAGNOSTICS ][/COLOR][/B]"
+msgstr "[B][COLOR limegreen][ DIAGNOSTICS ][/COLOR][/B]"
+
+msgctxt "#56221"
+msgid "[B][COLOR orange][ OPEN ][/COLOR][/B] [COLOR white]PERFORMANCE DIAGNOSTICS[/COLOR]"
+msgstr "[B][COLOR orange][ OPEN ][/COLOR][/B] [COLOR white]PERFORMANCE DIAGNOSTICS[/COLOR]"
+
+msgctxt "#56222"
+msgid "Show recent playback, widget and search timings. Kodi command (e.g. Yatse): RunScript(plugin.video.tube_er,showDiagnostics)"
+msgstr "Show recent playback, widget and search timings. Kodi command (e.g. Yatse): RunScript(plugin.video.tube_er,showDiagnostics)"
+
+msgctxt "#56223"
+msgid "[B][COLOR orange]►[/COLOR] [COLOR white]TUBE.ER  |  PERFORMANCE DIAGNOSTICS[/COLOR][/B]"
+msgstr "[B][COLOR orange]►[/COLOR] [COLOR white]TUBE.ER  |  PERFORMANCE DIAGNOSTICS[/COLOR][/B]"
+
+msgctxt "#56224"
+msgid "LAST WIDGET LOAD"
+msgstr "LAST WIDGET LOAD"
+
+msgctxt "#56225"
+msgid "Waiting for service lock"
+msgstr "Waiting for service lock"
+
+msgctxt "#56226"
+msgid "Server metadata"
+msgstr "Server metadata"
+
+msgctxt "#56227"
+msgid "Stream preparation"
+msgstr "Stream preparation"
+
+msgctxt "#56228"
+msgid "SERVER"
+msgstr "SERVER"
+
+msgctxt "#56229"
+msgid "SUBSCRIPTIONS"
+msgstr "SUBSCRIPTIONS"
+
+msgctxt "#56230"
+msgid "CONTINUE WATCHING"
+msgstr "CONTINUE WATCHING"
+
+msgctxt "#56231"
+msgid "RECOMMENDATIONS"
+msgstr "RECOMMENDATIONS"
+
+msgctxt "#56232"
+msgid "MUSIC RECOMMENDATIONS"
+msgstr "MUSIC RECOMMENDATIONS"
+
+msgctxt "#56233"
+msgid "LOCAL LIBRARY"
+msgstr "LOCAL LIBRARY"
+
+msgctxt "#56234"
+msgid "Current Kodi session. Opening diagnostics sends no requests. Playback shows the last route tried; its elapsed time excludes lock wait and time to first frame. Widget timings cover building the list in TUBE.ER."
+msgstr "Current Kodi session. Opening diagnostics sends no requests. Playback shows the last route tried; its elapsed time excludes lock wait and time to first frame. Widget timings cover building the list in TUBE.ER."
