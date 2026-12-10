@@ -290,7 +290,7 @@ class IVPlugin(Plugin):
         timeout = self._safe_get_float("session.timeout", default)
         return int(timeout) if timeout > 0 else default
 
-    def _get_search_results(self, query, page=1, limit=None, silent=False):
+    def _get_search_results(self, query, page=1, limit=None, silent=False, *, before_fetch=None):
         started = time.perf_counter()
         try:
             cache_enabled = self._safe_get_bool('cache.enabled', True)
@@ -352,6 +352,8 @@ class IVPlugin(Plugin):
             except Exception as error:
                 record_event('search', 'cache', 'error', time.perf_counter() - started, type(error).__name__)
 
+        if before_fetch is not None and not before_fetch():
+            return None
         if not current(): return None
         try:
             raw_data = self.__client__.rawSearch(query, page, limit, rewrite=False)
@@ -1468,17 +1470,21 @@ class IVPlugin(Plugin):
                         and window.getProperty("TubeEr_AF3_Search_Token") == current_token
                         and read_backend() == selected)
 
-            search_delay = max(0, min(5000, self._safe_get_int("af3.search.delay", 600)))
-            if search_delay > 0:
+            def wait_before_fetch():
+                if not current():
+                    return False
+                search_delay = max(0, min(5000, self._safe_get_int("af3.search.delay", 600)))
                 for _ in range(search_delay // 50):
                     if monitor.waitForAbort(0.05) or not current():
-                        return self.addDirectory([])
+                        return False
+                return True
 
             if not current(): return self.addDirectory([])
             af3_limit = max(5, min(20, self._safe_get_int("af3.search.limit", 10)))
             page = max(1, int(kwargs.get("page", 1)))
             offset = max(0, int(kwargs.get("offset", 0)))
-            data = self._get_search_results(query, page=page, limit=af3_limit, silent=True)
+            data = self._get_search_results(query, page=page, limit=af3_limit, silent=True,
+                                            before_fetch=wait_before_fetch)
 
             if not current() or not data: return self.addDirectory([])
 
