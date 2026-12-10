@@ -2,6 +2,7 @@
 import json
 import re
 import threading
+from time import monotonic
 from urllib.parse import parse_qs, urlencode, urlsplit
 
 import xbmc
@@ -17,6 +18,8 @@ class PlaybackHistory:
         self.thread = None
         self.radio_attempt = None
         self.last_report = None
+        self._last_sample = None
+        self._next_report = 0
 
     def extend_radio(self):
         if not self.player.isPlayingVideo():
@@ -69,57 +72,83 @@ class PlaybackHistory:
             item.setProperty('IsPlayable', 'true')
             queue.add(uri, item)
 
-    def tick(self):
-        backend = read_backend()
-        if backend.kind != 'tubehaus' or not xbmcaddon.Addon('plugin.video.tube_er').getSettings().getBool('history.sync.enabled'):
-            self.last_report = None
-            return
-        if not self.player.isPlayingVideo():
-            self.last_report = None
-            return
+    @staticmethod
+    def _sync_enabled():
+        return xbmcaddon.Addon('plugin.video.tube_er').getSettings().getBool('history.sync.enabled')
+
+    def _sample(self, backend):
         tag = self.player.getVideoInfoTag()
         video_id = tag.getUniqueID('tubeer.video')
-        if tag.getUniqueID('tubeer.profile') != backend.namespace or not re.fullmatch(r'[A-Za-z0-9_-]{11}', video_id or ''):
-            return
         playback = tag.getUniqueID('tubeer.playback')
+        profile = tag.getUniqueID('tubeer.profile')
+        if profile != backend.namespace or not re.fullmatch(r'[A-Za-z0-9_-]{11}', video_id or ''):
+            return None
         seconds, duration = int(self.player.getTime()), int(self.player.getTotalTime())
-        meta = {'id': video_id, 'title': tag.getTitle()}
-        # Player getters are separate calls: a queue transition can otherwise
-        # pair the previous video's identity with the next video's position.
         if not self.player.isPlayingVideo():
-            return
+            return None
         current = self.player.getVideoInfoTag()
-        if (current.getUniqueID('tubeer.video') != video_id
-                or current.getUniqueID('tubeer.playback') != playback
-                or current.getUniqueID('tubeer.profile') != backend.namespace
-                or not xbmcaddon.Addon('plugin.video.tube_er').getSettings().getBool('history.sync.enabled')):
-            return
-        # A settings callback may arrive while metadata is being read.
+        if (current.getUniqueID('tubeer.video'), current.getUniqueID('tubeer.playback'),
+                current.getUniqueID('tubeer.profile')) != (video_id, playback, profile):
+            return None
+        if (prev := self._last_sample) and prev[0:3] == (backend, playback, video_id):
+            meta, resolved_meta = prev[5:]
+        else:
+            meta = {'id': video_id, 'title': current.getTitle()}
+            raw = current.getUniqueID('tubeer.history')
+            try:
+                resolved_meta = json.loads(raw) if raw and len(raw) <= 6000 else None
+            except ValueError:
+                resolved_meta = None
+        return backend, playback, video_id, seconds, duration, meta, resolved_meta
+
+    def _report(self, sample):
+        backend, playback, video_id, seconds, duration, meta, resolved_meta = sample
         report = (backend.request_token, playback, video_id, seconds, duration)
-        if playback and report == self.last_report:
+        if report == self.last_report or read_backend() != backend or not self._sync_enabled():
             return
-        raw = current.getUniqueID('tubeer.history')
-        try:
-            resolved_meta = json.loads(raw) if raw and len(raw) <= 6000 else None
-        except ValueError:
-            resolved_meta = None
-        if read_backend() == backend and self.instance.recordWatch(
-                video_id, seconds, duration, meta=meta, resolved_meta=resolved_meta,
-                expected_profile=backend.request_token):
+        if self.instance.recordWatch(video_id, seconds, duration, meta=meta,
+                                     resolved_meta=resolved_meta, expected_profile=backend.request_token):
             self.last_report = report
+
+    def tick(self):
+        playing = self.player.isPlayingVideo()
+        previous = self._last_sample
+        if not playing and previous is None:
+            return
+        backend = read_backend()
+        if backend.kind != 'tubehaus' or not self._sync_enabled():
+            self._last_sample = self.last_report = None
+            self._next_report = 0
+            return
+        sample = self._sample(backend) if playing else None
+        now = monotonic()
+        self._last_sample = sample
+        if previous and (sample is None or previous[:3] != sample[:3]):
+            # Use only the last verified sample, never the following video's position.
+            self._report(previous)
+            self.last_report = None
+            self._next_report = now + 15 if sample else 0
+        if sample and not self._next_report:
+            self._next_report = now + 12
+        if sample and now >= self._next_report:
+            self._next_report = now + 15
+            self._report(sample)
 
     def start(self):
         def run():
-            while not self.stopped.wait(15):
+            next_radio = monotonic() + 15
+            while not self.stopped.wait(3):
                 try:
                     self.tick()
                 except Exception:
                     # Shutdown, player changes and temporary server outages are recoverable.
                     pass
-                try:
-                    self.extend_radio()
-                except Exception:
-                    pass
+                if monotonic() >= next_radio:
+                    next_radio = monotonic() + 15
+                    try:
+                        self.extend_radio()
+                    except Exception:
+                        pass
         self.thread = threading.Thread(target=run, name='TUBEHAUS-history', daemon=True)
         self.thread.start()
         return self
