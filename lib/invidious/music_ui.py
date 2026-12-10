@@ -503,7 +503,10 @@ class MusicUI:
         selected = read_backend()
         # Only fixed route names are written; search queries and account data
         # must not leak into the Kodi log.
-        safe_kind = kind if isinstance(kind, str) and re.fullmatch(r'[a-z_]{1,30}', kind) else 'unknown'
+        known_kinds = {'home', 'recommended', 'all_tips', 'titles', 'generated', 'charts', 'videos',
+                       'chart_search', 'new_music_video', 'livestream', 'quick', 'last', 'recent',
+                       'likes', 'topic', 'search', 'mix', 'album', 'artist'}
+        safe_kind = kind if isinstance(kind, str) and kind in known_kinds else 'unknown'
         if selected.kind != 'tubehaus':
             xbmc.log(f'[TUBE.ER music] {safe_kind}: TubeHaus backend is not active', xbmc.LOGWARNING)
             return False
