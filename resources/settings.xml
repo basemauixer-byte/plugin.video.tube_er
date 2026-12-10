@@ -521,7 +521,7 @@
             <group id="streaming_subtitles" label="56029">
                 <setting id="subtitles.enabled" type="boolean" label="56235" help="56236">
                     <level>0</level>
-                    <default>false</default>
+                    <default>true</default>
                     <control type="toggle" />
                 </setting>
                 <setting id="subtitles.source" type="string" label="45504" help="45505">
@@ -544,7 +544,7 @@
                 </setting>
                 <setting id="subtitles.auto_translate" type="boolean" label="56125" help="56126">
                     <level>0</level>
-                    <default>false</default>
+                    <default>true</default>
                     <control type="toggle" />
                     <dependencies><dependency type="enable" setting="subtitles.enabled" operator="is">true</dependency></dependencies>
                 </setting>

@@ -1,9 +1,10 @@
-"""Shared opt-in switch for subtitle work initiated by this add-on."""
+"""Shared switch for subtitle work initiated by this add-on."""
 
 
 def subtitles_enabled():
     try:
         import xbmcaddon
-        return xbmcaddon.Addon('plugin.video.tube_er').getSetting('subtitles.enabled').lower() == 'true'
+        value = xbmcaddon.Addon('plugin.video.tube_er').getSetting('subtitles.enabled').lower()
+        return value in ('', 'true')
     except Exception:
         return False

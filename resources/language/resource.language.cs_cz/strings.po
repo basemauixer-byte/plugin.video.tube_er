@@ -2838,8 +2838,8 @@ msgid "AUTOMATIC TRANSLATION"
 msgstr "AUTOMATICKÝ PŘEKLAD"
 
 msgctxt "#56126"
-msgid "Enables machine translation when subtitle source is set to automatic."
-msgstr "Povolí automatický překlad při automatickém výběru zdroje titulků."
+msgid "Enables automatic subtitle translation when available."
+msgstr "Povolí automatický překlad titulků, pokud je dostupný."
 
 msgctxt "#56127"
 msgid "TRANSLATION LANGUAGE"
@@ -3266,5 +3266,5 @@ msgid "ENABLE ADD-ON SUBTITLES"
 msgstr "POVOLIT TITULKY DOPLŇKU"
 
 msgctxt "#56236"
-msgid "Allow the add-on to download, translate and attach subtitles. Off by default; this does not control subtitles provided by Kodi or the stream. A download already in progress may finish, but will not be activated."
-msgstr "Povolí doplňku stahovat, překládat a připojovat titulky. Ve výchozím stavu vypnuto; titulky Kodi nebo samotného streamu tímto přepínačem řízené nejsou. Zahájené stahování může doběhnout, ale titulky se neaktivují."
+msgid "Allow the add-on to download, translate and attach subtitles. On by default; this does not control subtitles provided by Kodi or the stream. A download already in progress may finish, but will not be activated."
+msgstr "Povolí doplňku stahovat, překládat a připojovat titulky. Ve výchozím stavu zapnuto; titulky Kodi nebo samotného streamu tímto přepínačem řízené nejsou. Zahájené stahování může doběhnout, ale titulky se neaktivují."

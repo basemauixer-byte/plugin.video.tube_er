@@ -329,7 +329,7 @@ class YtDlp(object):
         source = _subtitle_source()
         if source == 'off':
             return
-        auto_translate = _get_setting('subtitles.auto_translate', bool, True)
+        auto_translate = _get_setting('subtitles.auto_translate', str, 'true').lower() == 'true'
         language = (_get_setting('subtitles.target_lang', str, 'cs') or 'cs').strip().lower()
         if not re.fullmatch(r'[a-z]{2,3}(?:-[a-z0-9]{2,8})*', language):
             self.logger.warning('SUBTITLES: invalid target language code')

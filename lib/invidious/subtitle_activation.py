@@ -18,7 +18,7 @@ def _allowed():
         return False
     addon = xbmcaddon.Addon('plugin.video.tube_er')
     return (addon.getSetting('subtitles.source') in ('', 'auto')
-            and addon.getSetting('subtitles.auto_translate').lower() == 'true')
+            and addon.getSetting('subtitles.auto_translate').lower() in ('', 'true'))
 
 
 def activate_later(item):
