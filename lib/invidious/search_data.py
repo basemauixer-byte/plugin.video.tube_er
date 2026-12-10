@@ -21,6 +21,9 @@ def search_rows(data):
             if value is not None and not isinstance(value, str):
                 raise ValueError('Invalid search text')
             row[key] = value or default
+        author_id = video.get('authorId')
+        if isinstance(author_id, str) and re.fullmatch(r'[A-Za-z0-9_-]+', author_id):
+            row['authorId'] = author_id
         duration = video.get('lengthSeconds')
         try:
             duration = 0 if duration is None else float(duration)

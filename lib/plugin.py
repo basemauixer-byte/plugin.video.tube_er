@@ -202,7 +202,8 @@ class VideoWrapper:
             li = xbmcgui.ListItem(title)
             if v_id:
                 li.addContextMenuItems(_sf_cm_items(Video.video_menus(
-                    v_id, getattr(self.video, 'channelId', ''), getattr(self.video, 'channel', ''),
+                    v_id, getattr(self.video, 'channelId', ''),
+                    getattr(self.video, 'channel', getattr(self.video, 'author', '')),
                     title=title)))
 
         artwork = getattr(self.video, 'videoArtwork', None)
@@ -299,7 +300,7 @@ class IVPlugin(Plugin):
             cache_enabled = self._safe_get_bool('cache.enabled', True)
             cache_ttl = max(0, self._safe_get_int('cache.ttl.general', 24)) * 3600
             selected = read_backend()
-            cache_key = selected.namespace + ':AF3_v4_' + json.dumps([
+            cache_key = selected.namespace + ':AF3_v5_' + json.dumps([
                 selected.api_path, query, page, limit, self._safe_get_str('regional.locale', ''),
                 self._safe_get_str('regional.region', '')])
         except Exception as error:
@@ -1555,6 +1556,7 @@ class IVPlugin(Plugin):
                 vid.videoId = v.get("videoId")
                 vid.title = v["title"] if "title" in v else localizedString(32015)
                 vid.author = v.get("author", "")
+                vid.channelId = v.get("authorId", "")
                 vid.description = v.get("description", "")
                 vid.lengthSeconds = v.get("lengthSeconds")
                 vid.published = v.get("published")
