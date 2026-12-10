@@ -13,14 +13,12 @@
 ##############################################################################
 
 from nuttig.sf_context_style import items as _sf_cm_items, labels as _sf_cm_labels, label as _sf_cm_label
-import os
 import gc
 import time
 import json
 import random
 import re
 import requests
-import threading
 from uuid import uuid4
 from invidious.backend import read_backend, liked_playlist_id, is_tubehaus
 
@@ -319,24 +317,24 @@ class IVPlugin(Plugin):
                 raw_cache = json.loads(xbmcgui.Window(10000).getProperty('TubeEr_GlobalSearchCache') or '{}')
                 now = time.time()
                 if isinstance(raw_cache, dict):
-                    # A hit needs one independent page, not copies of every
-                    # other cached video's metadata and artwork.
-                    keys = [cache_key] + [key for key in raw_cache if key != cache_key]
-                    for key in keys:
-                        value = raw_cache.get(key)
+                    for key, value in raw_cache.items():
                         if not isinstance(value, dict):
                             continue
                         saved_at = value.get('saved_at')
                         if type(saved_at) not in (int, float) or not 0 <= now - saved_at < cache_ttl:
                             continue
-                        try:
-                            global_cache[key] = {'saved_at': saved_at, 'data': search_rows(value.get('data'))}
-                            if key == cache_key:
-                                if not current(): return None
-                                record_event('search', 'cache', 'ready', time.perf_counter() - started)
-                                return global_cache[key]['data']
-                        except (TypeError, ValueError, OverflowError):
-                            continue
+                        if key == cache_key:
+                            try:
+                                data = search_rows(value.get('data'))
+                            except (TypeError, ValueError, OverflowError):
+                                continue
+                            if not current(): return None
+                            record_event('search', 'cache', 'ready', time.perf_counter() - started)
+                            return data
+                        # JSON decoding already owns these rows. Validate them
+                        # only if a later request actually selects this page.
+                        if isinstance(value.get('data'), list):
+                            global_cache[key] = value
             except Exception as error:
                 record_event('search', 'cache', 'error', time.perf_counter() - started, type(error).__name__)
             try:
@@ -1162,75 +1160,8 @@ class IVPlugin(Plugin):
                 item.setProperty('inputstream', '')
                 item.setProperty('inputstream.adaptive.manifest_type', '')
 
-            result = super(IVPlugin, self).playItem(item, mimeType=mimeType)
-
-            try:
-                try:
-                    auto_enable_val = getSetting("subtitles.auto_translate", bool)
-                    target_lang_val = getSetting("subtitles.target_lang") or "cs"
-                except:
-                    auto_enable_val = True
-                    target_lang_val = "cs"
-
-                def _activate_subtitle(l_item, auto_enable, target_lang):
-                    try:
-                        if not auto_enable or (getSetting("subtitles.source") or "auto") != "auto": return
-
-                        prop_sub_path = l_item.getProperty('tubeer.sub_path')
-                        try:
-                            parsed = urlparse(l_item.getPath())
-                            video_id = parse_qs(parsed.query).get('videoId', [None])[0]
-                        except: video_id = None
-
-                        sub_dir = xbmcvfs.translatePath('special://masterprofile/DATA--TUBE/SUBTITLES/')
-
-                        for _ in range(30):
-                            if (getSetting("subtitles.source") or "auto") != "auto": return
-                            if xbmc.Player().isPlayingVideo():
-                                time.sleep(1.5)
-
-                                full_path = None
-                                if prop_sub_path and xbmcvfs.exists(prop_sub_path):
-                                    full_path = xbmcvfs.translatePath(prop_sub_path)
-                                elif video_id and xbmcvfs.exists(sub_dir):
-                                    vid_dir = os.path.join(sub_dir, video_id)
-                                    if xbmcvfs.exists(vid_dir):
-                                        files = [f for f in os.listdir(vid_dir) if f.endswith('.vtt')]
-                                        if getSetting("subtitles.english_fallback") == "false":
-                                            files = [f for f in files if f.upper().startswith(target_lang.upper() + ' - ')]
-                                        if files: full_path = os.path.join(vid_dir, files[0])
-
-                                    if not full_path:
-                                        files = [f for f in os.listdir(sub_dir) if f.startswith(video_id) and f.endswith('.vtt')]
-                                        if files:
-                                            chosen = next((f for f in files if target_lang in f and 'AUTO' in f), None)
-                                            if not chosen: chosen = next((f for f in files if target_lang in f), None)
-                                            if not chosen and getSetting("subtitles.english_fallback") != "false":
-                                                chosen = files[0]
-                                            if chosen: full_path = os.path.join(sub_dir, chosen)
-
-                                if (getSetting("subtitles.source") or "auto") != "auto": return
-                                if full_path and xbmcvfs.exists(full_path):
-                                    full_path = xbmcvfs.translatePath(full_path)
-                                    try: xbmc.Player().setSubtitles(full_path)
-                                    except: pass
-                                    try: xbmc.Player().showSubtitles(True)
-                                    except: pass
-
-                                    try:
-                                        resp = xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "method": "Player.GetActivePlayers", "id": 1}))
-                                        players = json.loads(resp).get('result', [])
-                                        if players:
-                                            xbmc.executeJSONRPC(json.dumps({"jsonrpc": "2.0", "method": "Player.AddSubtitle", "params": {"playerid": players[0].get('playerid'), "subtitle": full_path}, "id": 1}))
-                                    except: pass
-                                return
-                            time.sleep(0.5)
-                    except: pass
-
-                threading.Thread(target=_activate_subtitle, args=(item, auto_enable_val, target_lang_val), daemon=True).start()
-            except: pass
-
-            return result
+            # The list item carries cached subtitles; the resolver attaches newly fetched ones.
+            return super(IVPlugin, self).playItem(item, mimeType=mimeType)
         return False
 
     @action()
