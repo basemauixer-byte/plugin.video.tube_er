@@ -893,7 +893,13 @@ apply_view_mode(
 
 V [AF3 Includes_Views.xml, revize b87fd31](https://github.com/jurialmunkey/skin.arctic.fuse.3/blob/b87fd31af08e59a3d0ff4a881be4cfa9c5686c61/1080i/Includes_Views.xml#L228) je 501 Landscape Row a 511 Landscape Wall. ID závisí na verzi a aktivním skinu; použij pohled, který je v tvé instalaci dostupný. Hodnota 0 zachová volbu skinu. Výběr `videos`/`episodes`/`movies` se stále řídí obsahem; dostupnost některých pohledů určuje skin.
 
-Funkce posílá `Container.SetViewMode(ID)` bez pevného čekání 200 ms. Kontroluje aktivní okno Videos i cestu doplňku, odmítá nečíselné ID a přeskočí widgety, multisearch a seznamy složek. V TUBE.ER ji volá `IVPlugin.addDirectory`; počet videí počítá z opravdu odevzdaných ListItems. Obsahový typ se čte jednou na adresář.
+Funkce posílá `Container.SetViewMode(ID)` bez pevného čekání 200 ms. Kontroluje aktivní okno Videos i cestu doplňku, odmítá nečíselné ID a přeskočí widgety, multisearch a seznamy složek. <!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:a16c2829918cb8e5db3803a4f8b50ecb59f24e1cee1ef69306c9450e0285ea66 -->
+
+V TUBE.ER se počet videí počítá z opravdu odevzdaných ListItems. Po úspěšném dokončení adresáře se režim použije pouze pro odpovídající cestu včetně parametrů; pokud Kodi ještě zobrazuje předchozí adresář, krátce se ověří, zda už přešlo do cílového.
+
+<!-- /coderabbit-ai-generated:v1 --> Obsahový typ se čte jednou na adresář.
 
 <!-- coderabbit-ai-generated:v1 -->
 

@@ -257,6 +257,8 @@ class IVPlugin(Plugin):
         super(IVPlugin, self).__init__(*args, **kwargs)
         self.__client__ = IVClient(self.logger)
         self.__search_cache__ = IVMemoryCache()
+        self._pending_view = None
+        self._directory_url = ''
 
     def _destroy(self):
         """Clean up references to avoid Kodi Addon memory leaks."""
@@ -647,10 +649,9 @@ class IVPlugin(Plugin):
                 view_id, section_override = directory_view_mode(
                     self._safe_get_str, self.__action__, query=kwargs.get('q'),
                     playlist_id=kwargs.get('playlistId'), music_kind=kwargs.get('music_kind'))
-                apply_view_mode(view_id,
-                    video_list=(section_override and listed_items > 0) or listed_videos > listed_items / 2,
-                    widgets=widgets,
-                    multisearch=self.__action__ == 'af3_search', plugin_url=self.url)
+                if (not widgets and self.__action__ != 'af3_search'
+                        and ((section_override and listed_items > 0) or listed_videos > listed_items / 2)):
+                    self._pending_view = view_id
             except: pass
         finally:
             xbmcplugin.setContent = original_set_content
@@ -659,6 +660,34 @@ class IVPlugin(Plugin):
 
         self.addNavigation("next", items, **kwargs)
         return True if res is None else res
+
+    def endDirectory(self, success, updateListing=False, cacheToDisc=True):
+        view_id, self._pending_view = self._pending_view, None
+        view_id = str(view_id or '').strip()
+        apply_view = (success and self._directory_url and view_id.isascii()
+                      and view_id.isdecimal() and view_id.strip('0'))
+        previous = xbmc.getInfoLabel('Container.FolderPath') if apply_view else ''
+        super().endDirectory(success, updateListing, cacheToDisc)
+        if not apply_view:
+            return
+        try:
+            def apply():
+                return apply_view_mode(view_id, plugin_url=self._directory_url, match_query=True)
+
+            if apply() or not xbmc.getCondVisibility('Window.IsActive(videos)'):
+                return
+            monitor = xbmc.Monitor()
+            # Kodi installs the completed listing on the GUI thread.
+            for _ in range(6):
+                if xbmc.getInfoLabel('Container.FolderPath') != previous:
+                    apply()
+                    return
+                if monitor.waitForAbort(0.025):
+                    return
+                if apply() or not xbmc.getCondVisibility('Window.IsActive(videos)'):
+                    return
+        except (ValueError, RuntimeError):
+            self.logger.warning('AF3 :: VIEW MODE UNAVAILABLE')
 
     def get_instance_url(self):
         return read_backend().url
@@ -1712,6 +1741,7 @@ class IVPlugin(Plugin):
 
 def dispatch(url, handle, query, *args):
     app = IVPlugin(url, int(handle))
+    app._directory_url = url.partition('?')[0] + ('?' + query.lstrip('?') if query.lstrip('?') else '')
     try:
         app.dispatch(**parseQuery(query))
     finally:

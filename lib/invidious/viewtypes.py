@@ -4,6 +4,8 @@ Call after endOfDirectory/addDirectory. View IDs belong to the active skin;
 0 disables the override. Widgets and multisearch must keep their host view.
 Copy this module into another addon's lib directory and import apply_view_mode.
 """
+from urllib.parse import parse_qs, urlsplit
+
 import xbmc
 
 
@@ -56,7 +58,7 @@ def directory_view_mode(get_setting, action, *, query='', playlist_id='', music_
 
 
 def apply_view_mode(view_id, *, video_list=True, widgets=False, multisearch=False,
-                    plugin_url=''):
+                    plugin_url='', match_query=False):
     """Queue Container.SetViewMode without blocking the plugin for a fixed delay."""
     text = str(view_id or '').strip()
     if not text.isdecimal() or not text.isascii() or int(text) <= 0:
@@ -67,8 +69,10 @@ def apply_view_mode(view_id, *, video_list=True, widgets=False, multisearch=Fals
         return False
     # Avoid changing another container if the user navigated away while loading.
     if plugin_url:
-        current = xbmc.getInfoLabel('Container.FolderPath').split('?', 1)[0].rstrip('/')
-        if current != plugin_url.split('?', 1)[0].rstrip('/'):
+        folder = xbmc.getInfoLabel('Container.FolderPath')
+        if folder.split('?', 1)[0].rstrip('/') != plugin_url.split('?', 1)[0].rstrip('/'):
+            return False
+        if match_query and parse_qs(urlsplit(folder).query) != parse_qs(urlsplit(plugin_url).query):
             return False
     xbmc.executebuiltin('Container.SetViewMode({})'.format(int(text)))
     return True
