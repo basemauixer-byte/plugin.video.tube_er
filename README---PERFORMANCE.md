@@ -736,7 +736,13 @@ Od druhé stránky je dostupné **Předchozí**; navigace funguje také při př
 
 Globální přepínač **Synchronizace historie sledování** lze měnit pro oba servery i před přihlášením. V režimu TUBEHAUS ovládá průběžné odesílání pozice videa tohoto addonu každých 15 sekund. Vypnutí se projeví při dalším cyklu; nepřepisuje už uloženou historii. Při změně účtu se pozice dříve spuštěného videa nepřenáší do nového profilu.
 
-Před odesláním se znovu ověří běžící video, jeho ID, profil i přepínač synchronizace. Pokud se během čtení pozice nebo délky přepne video, neúplný snímek se přeskočí a další cyklus načte aktuální přehrávání. Pozice nového videa se tak nezapíše pod ID předchozího. Pravidelný zápis po 15 sekundách pokračuje také při nezměněné pozici; neúspěšný požadavek se může opakovat v dalším cyklu.
+Před odesláním se znovu ověří běžící video, jeho ID, profil i přepínač synchronizace. Pokud se během čtení pozice nebo délky přepne video, neúplný snímek se přeskočí a další cyklus načte aktuální přehrávání. Pozice nového videa se tak nezapíše pod ID předchozího. <!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:584672d89e4db2c2d27e71c78c149c1b8d052110262c7f7fddf9d9aaf25e81af -->
+
+Při pravidelné kontrole po 15 sekundách se stejná potvrzená pozice a délka v rámci jednoho přehrávání znovu neodesílá. Změna pozice, nové přehrávání či neúspěšný zápis se zpracují při další kontrole.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 <!-- /coderabbit-ai-generated:v1 -->
 

@@ -15,6 +15,7 @@ class PlaybackHistory:
         self.stopped = threading.Event()
         self.thread = None
         self.radio_attempt = None
+        self.last_report = None
 
     def extend_radio(self):
         if not self.player.isPlayingVideo():
@@ -70,13 +71,16 @@ class PlaybackHistory:
     def tick(self):
         backend = read_backend()
         if backend.kind != 'tubehaus' or not xbmcaddon.Addon('plugin.video.tube_er').getSettings().getBool('history.sync.enabled'):
+            self.last_report = None
             return
         if not self.player.isPlayingVideo():
+            self.last_report = None
             return
         tag = self.player.getVideoInfoTag()
         video_id = tag.getUniqueID('tubeer.video')
         if tag.getUniqueID('tubeer.profile') != backend.namespace or not re.fullmatch(r'[A-Za-z0-9_-]{11}', video_id or ''):
             return
+        playback = tag.getUniqueID('tubeer.playback')
         seconds, duration = int(self.player.getTime()), int(self.player.getTotalTime())
         meta = {'id': video_id, 'title': tag.getTitle()}
         # Player getters are separate calls: a queue transition can otherwise
@@ -85,12 +89,17 @@ class PlaybackHistory:
             return
         current = self.player.getVideoInfoTag()
         if (current.getUniqueID('tubeer.video') != video_id
+                or current.getUniqueID('tubeer.playback') != playback
                 or current.getUniqueID('tubeer.profile') != backend.namespace
                 or not xbmcaddon.Addon('plugin.video.tube_er').getSettings().getBool('history.sync.enabled')):
             return
         # A settings callback may arrive while metadata is being read.
-        if read_backend() == backend:
-            self.instance.recordWatch(video_id, seconds, duration, meta=meta, profile=backend.namespace)
+        report = (backend.request_token, playback, video_id, seconds, duration)
+        if playback and report == self.last_report:
+            return
+        if read_backend() == backend and self.instance.recordWatch(
+                video_id, seconds, duration, meta=meta, expected_profile=backend.request_token):
+            self.last_report = report
 
     def start(self):
         def run():

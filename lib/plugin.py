@@ -21,6 +21,7 @@ import random
 import re
 import requests
 import threading
+from uuid import uuid4
 from invidious.backend import read_backend, liked_playlist_id, is_tubehaus
 
 import xbmc
@@ -1227,6 +1228,8 @@ class IVPlugin(Plugin):
                 return False
             args[0].getVideoInfoTag().setUniqueID(videoId, 'tubeer.video')
             args[0].getVideoInfoTag().setUniqueID(playback_backend.namespace, 'tubeer.profile')
+            if playback_backend.kind == 'tubehaus':
+                args[0].getVideoInfoTag().setUniqueID(uuid4().hex, 'tubeer.playback')
             if music_radio and music and not is_fallback:
                 args[0].getVideoInfoTag().setUniqueID(music_radio, 'tubeer.radio')
             if tubehaus_request:
